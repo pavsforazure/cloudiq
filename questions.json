@@ -1,0 +1,287 @@
+{
+ "version": 1,
+ "questions": [
+  {
+   "id": "v1",
+   "t": 0,
+   "lv": 2,
+   "k": "o",
+   "q": "Put a web request in order, from the user inward.",
+   "a": [
+    "User browser",
+    "Azure Front Door",
+    "App Service",
+    "Azure SQL Database"
+   ]
+  },
+  {
+   "id": "v2",
+   "t": 1,
+   "lv": 2,
+   "k": "o",
+   "q": "Put the RAG steps in order.",
+   "a": [
+    "Split documents into chunks",
+    "Create embeddings",
+    "Store them in a vector index",
+    "Retrieve the best matches for a question",
+    "Send matches and question to the LLM"
+   ]
+  },
+  {
+   "id": "v3",
+   "t": 2,
+   "lv": 2,
+   "k": "o",
+   "q": "Put the presales cycle in order.",
+   "a": [
+    "Discovery",
+    "Solution design",
+    "Proposal and pricing",
+    "Demo or POC",
+    "Negotiation and close"
+   ]
+  },
+  {
+   "id": "v4",
+   "t": 0,
+   "lv": 2,
+   "k": "x",
+   "q": "Match each need to the Azure service.",
+   "a": [
+    [
+     "Run code on events",
+     "Azure Functions"
+    ],
+    [
+     "Store unstructured files",
+     "Blob Storage"
+    ],
+    [
+     "Global NoSQL database",
+     "Cosmos DB"
+    ],
+    [
+     "Private link to Azure",
+     "ExpressRoute"
+    ]
+   ]
+  },
+  {
+   "id": "v5",
+   "t": 1,
+   "lv": 2,
+   "k": "x",
+   "q": "Match each term to what it does.",
+   "a": [
+    [
+     "Embeddings",
+     "Turn text into vectors"
+    ],
+    [
+     "Retrieval",
+     "Find relevant chunks"
+    ],
+    [
+     "Guardrails",
+     "Block unsafe output"
+    ],
+    [
+     "Evaluation",
+     "Measure answer quality"
+    ]
+   ]
+  },
+  {
+   "id": "v6",
+   "t": 0,
+   "lv": 1,
+   "k": "b",
+   "q": "Sort each service: IaaS, PaaS or SaaS?",
+   "a": {
+    "IaaS": [
+     "Virtual Machines",
+     "Managed Disks"
+    ],
+    "PaaS": [
+     "App Service",
+     "Azure SQL Database"
+    ],
+    "SaaS": [
+     "Microsoft 365",
+     "Dynamics 365"
+    ]
+   }
+  },
+  {
+   "id": "v7",
+   "t": 1,
+   "lv": 3,
+   "k": "b",
+   "q": "Which approach fits each need: RAG or Fine tuning?",
+   "a": {
+    "RAG": [
+     "Answer from today's policy documents",
+     "Cite the source page"
+    ],
+    "Fine tuning": [
+     "Match a brand writing style",
+     "Learn a fixed output format"
+    ]
+   }
+  },
+  {
+   "id": "v8",
+   "t": 2,
+   "lv": 2,
+   "k": "b",
+   "q": "Functional or non functional requirement?",
+   "a": {
+    "Functional": [
+     "Users can export reports",
+     "Admin can reset passwords"
+    ],
+    "Non functional": [
+     "Pages load in 2 seconds",
+     "99.9 percent uptime"
+    ]
+   }
+  },
+  {
+   "id": "v9",
+   "t": 0,
+   "lv": 3,
+   "k": "d",
+   "q": "This app must survive a server failure. Tap the single point of failure.",
+   "x": [
+    [
+     "👤 Users"
+    ],
+    [
+     "⚖️ Load Balancer"
+    ],
+    [
+     "🖥️ VM 1",
+     "🖥️ VM 2"
+    ],
+    [
+     "🗄️ Single SQL Server"
+    ]
+   ],
+   "a": "🗄️ Single SQL Server",
+   "y": "Two VMs behind a load balancer survive a failure, but one database does not."
+  },
+  {
+   "id": "v10",
+   "t": 1,
+   "lv": 2,
+   "k": "d",
+   "q": "Tap the component that stores the document embeddings.",
+   "x": [
+    [
+     "👤 User question"
+    ],
+    [
+     "🔎 Retriever",
+     "📚 Vector index"
+    ],
+    [
+     "🤖 LLM"
+    ],
+    [
+     "💬 Answer"
+    ]
+   ],
+   "a": "📚 Vector index",
+   "y": "The vector index holds embeddings for similarity search."
+  },
+  {
+   "id": "v11",
+   "t": 2,
+   "lv": 3,
+   "k": "d",
+   "q": "Tap the tier that holds customer data and needs encryption at rest.",
+   "x": [
+    [
+     "👤 Client users"
+    ],
+    [
+     "🛡️ Firewall"
+    ],
+    [
+     "🕸️ Web tier"
+    ],
+    [
+     "🗄️ Database"
+    ]
+   ],
+   "a": "🗄️ Database",
+   "y": "Data at rest lives in the database tier."
+  },
+  {
+   "id": "r1",
+   "t": 0,
+   "lv": 2,
+   "k": "m",
+   "q": "Which service gives you a managed Kubernetes cluster?",
+   "a": "AKS",
+   "w": [
+    "Azure Functions",
+    "Azure Batch"
+   ],
+   "y": "AKS is Azure Kubernetes Service."
+  },
+  {
+   "id": "r2",
+   "t": 0,
+   "lv": 3,
+   "k": "t",
+   "q": "True or false: An NSG can be attached to a subnet or a network interface.",
+   "a": true,
+   "y": "Both are valid attachment points."
+  },
+  {
+   "id": "r3",
+   "t": 1,
+   "lv": 3,
+   "k": "f",
+   "q": "Writing and refining instructions for a model is called ____ engineering.",
+   "a": [
+    "prompt"
+   ],
+   "y": "Prompt engineering."
+  },
+  {
+   "id": "r4",
+   "t": 1,
+   "lv": 4,
+   "k": "m",
+   "q": "An agent keeps looping on a failing tool call. Best safeguard?",
+   "a": "Set a step limit and escalate the error",
+   "w": [
+    "Remove all tools",
+    "Raise the temperature"
+   ],
+   "y": "Limits and escalation stop runaway loops."
+  },
+  {
+   "id": "r5",
+   "t": 2,
+   "lv": 3,
+   "k": "s",
+   "q": "What is the difference between a POC and a pilot?",
+   "a": "A POC proves technical feasibility on a small scope. A pilot runs the solution with real users in a limited production setting."
+  },
+  {
+   "id": "r6",
+   "t": 2,
+   "lv": 2,
+   "k": "f",
+   "q": "A request for information is abbreviated ____.",
+   "a": [
+    "rfi"
+   ],
+   "y": "An RFI gathers information before a formal RFP."
+  }
+ ]
+}
