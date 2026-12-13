@@ -282,6 +282,442 @@
     "rfi"
    ],
    "y": "An RFI gathers information before a formal RFP."
+  },
+  {
+   "id": "h1",
+   "t": 0,
+   "lv": 4,
+   "k": "m",
+   "q": "A workload needs a private link from on premises to Azure with predictable bandwidth and no internet path. Best choice?",
+   "a": "ExpressRoute with private peering",
+   "y": "Private connectivity runs over a dedicated circuit, not the internet.",
+   "w": [
+    "Point to Site VPN",
+    "Public IP with an NSG"
+   ]
+  },
+  {
+   "id": "h2",
+   "t": 0,
+   "lv": 4,
+   "k": "m",
+   "q": "Storage must be reachable only from one subnet and have no public endpoint. Best option?",
+   "a": "Private endpoint with public access disabled",
+   "y": "A private endpoint gives a private IP and public access can be switched off.",
+   "w": [
+    "Service endpoint with public access left on",
+    "Shared access signature"
+   ]
+  },
+  {
+   "id": "h3",
+   "t": 0,
+   "lv": 5,
+   "k": "m",
+   "q": "Case: A global shop needs low latency, WAF and automatic regional failover for web traffic. Choose the design.",
+   "a": "Front Door with origins in two regions",
+   "y": "Front Door is global layer 7 with WAF and health based failover.",
+   "w": [
+    "Traffic Manager with one region",
+    "Application Gateway in one region"
+   ]
+  },
+  {
+   "id": "h4",
+   "t": 0,
+   "lv": 4,
+   "k": "t",
+   "q": "True or false: Availability Zones protect you from a full region outage.",
+   "a": false,
+   "y": "Zones cover a datacentre failure inside a region. Region loss needs multi region design."
+  },
+  {
+   "id": "h5",
+   "t": 0,
+   "lv": 4,
+   "k": "t",
+   "q": "True or false: Azure Hybrid Benefit can cut Windows Server VM costs if you own eligible licences with Software Assurance.",
+   "a": true,
+   "y": "It lets you reuse existing licences."
+  },
+  {
+   "id": "h6",
+   "t": 0,
+   "lv": 5,
+   "k": "f",
+   "q": "The Azure service for discovering and assessing on premises servers before migration is Azure ____.",
+   "a": [
+    "migrate"
+   ],
+   "y": "Azure Migrate discovers and assesses servers."
+  },
+  {
+   "id": "h7",
+   "t": 0,
+   "lv": 4,
+   "k": "o",
+   "q": "Put a typical lift and shift migration in order.",
+   "a": [
+    "Discover and assess servers",
+    "Plan the landing zone and network",
+    "Replicate servers to Azure",
+    "Run a test migration",
+    "Cut over and decommission"
+   ]
+  },
+  {
+   "id": "h8",
+   "t": 0,
+   "lv": 4,
+   "k": "x",
+   "q": "Match the design goal to the Azure feature.",
+   "a": [
+    [
+     "Survive a datacentre failure",
+     "Availability Zones"
+    ],
+    [
+     "Recover in another region",
+     "Azure Site Recovery"
+    ],
+    [
+     "Block accidental deletes",
+     "Resource lock"
+    ],
+    [
+     "Enforce allowed regions",
+     "Azure Policy"
+    ]
+   ]
+  },
+  {
+   "id": "h9",
+   "t": 0,
+   "lv": 5,
+   "k": "d",
+   "q": "The database must accept traffic only from the app tier. Tap the control that enforces this at the network layer.",
+   "a": "🛡️ NSG on data subnet",
+   "y": "An NSG rule on the data subnet allows only the app subnet.",
+   "x": [
+    [
+     "👤 Users"
+    ],
+    [
+     "🌐 Application Gateway"
+    ],
+    [
+     "🖥️ App tier subnet"
+    ],
+    [
+     "🛡️ NSG on data subnet"
+    ],
+    [
+     "🗄️ SQL data subnet"
+    ]
+   ]
+  },
+  {
+   "id": "h10",
+   "t": 0,
+   "lv": 5,
+   "k": "s",
+   "q": "A client needs 99.99 percent availability and a 15 minute RTO across regions. Outline your design in two or three lines.",
+   "a": "Run two regions behind Front Door, use zone redundant services in each region, replicate data with failover groups, and rehearse tested runbooks to meet the 15 minute RTO."
+  },
+  {
+   "id": "h11",
+   "t": 1,
+   "lv": 4,
+   "k": "m",
+   "q": "Retrieval finds the right document but the answer misses details split across two chunks. Best fix?",
+   "a": "Use overlapping chunks and reranking",
+   "y": "Overlap keeps context together and reranking surfaces the best pieces.",
+   "w": [
+    "Set temperature to zero",
+    "Fine tune on those chunks"
+   ]
+  },
+  {
+   "id": "h12",
+   "t": 1,
+   "lv": 5,
+   "k": "m",
+   "q": "An agent can act on customer accounts. Which control matters most?",
+   "a": "Least privilege tools with approval for risky actions",
+   "y": "Limit what it can do and keep a human in the loop for risk.",
+   "w": [
+    "A bigger context window",
+    "A higher temperature"
+   ]
+  },
+  {
+   "id": "h13",
+   "t": 1,
+   "lv": 4,
+   "k": "t",
+   "q": "True or false: The embedding model and the chat model must be the same model.",
+   "a": false,
+   "y": "They are separate models with different jobs."
+  },
+  {
+   "id": "h14",
+   "t": 1,
+   "lv": 5,
+   "k": "t",
+   "q": "True or false: A few hand picked examples are enough to approve a RAG system for production.",
+   "a": false,
+   "y": "Use a representative test set and track groundedness, relevance and safety."
+  },
+  {
+   "id": "h15",
+   "t": 1,
+   "lv": 4,
+   "k": "f",
+   "q": "Asking a model to show its reasoning step by step is called ____ of thought prompting.",
+   "a": [
+    "chain"
+   ],
+   "y": "Chain of thought prompting."
+  },
+  {
+   "id": "h16",
+   "t": 1,
+   "lv": 4,
+   "k": "o",
+   "q": "Put the stages of evaluating a RAG system in order.",
+   "a": [
+    "Build a representative test set",
+    "Run retrieval and generation",
+    "Score groundedness and relevance",
+    "Review failures and adjust",
+    "Re run and compare to the baseline"
+   ]
+  },
+  {
+   "id": "h17",
+   "t": 1,
+   "lv": 4,
+   "k": "x",
+   "q": "Match the risk to its mitigation.",
+   "a": [
+    [
+     "Prompt injection",
+     "Treat retrieved content as untrusted"
+    ],
+    [
+     "Hallucination",
+     "Ground answers in sources"
+    ],
+    [
+     "Data leakage",
+     "Filter by user permissions"
+    ],
+    [
+     "Runaway cost",
+     "Cache and limit tokens"
+    ]
+   ]
+  },
+  {
+   "id": "h18",
+   "t": 1,
+   "lv": 5,
+   "k": "b",
+   "q": "Which layer owns each control: Retrieval, Model or Application?",
+   "a": {
+    "Retrieval": [
+     "Permission filters on documents",
+     "Reranking"
+    ],
+    "Model": [
+     "Temperature setting",
+     "Choice of model size"
+    ],
+    "Application": [
+     "Human approval step",
+     "Rate limits"
+    ]
+   }
+  },
+  {
+   "id": "h19",
+   "t": 1,
+   "lv": 5,
+   "k": "d",
+   "q": "Tap the step where untrusted web content first enters your prompt.",
+   "a": "🔎 Retriever",
+   "y": "Retrieved text flows into the prompt, so treat it as untrusted.",
+   "x": [
+    [
+     "🌐 Web page"
+    ],
+    [
+     "🔎 Retriever"
+    ],
+    [
+     "🤖 LLM"
+    ],
+    [
+     "⚙️ Tool call"
+    ]
+   ]
+  },
+  {
+   "id": "h20",
+   "t": 1,
+   "lv": 5,
+   "k": "s",
+   "q": "Explain how you would reduce hallucinations in a customer facing policy bot.",
+   "a": "Ground answers with RAG over approved documents, require citations, say I don't know when retrieval is weak, test with a representative set, add guardrails, and route low confidence cases to a human."
+  },
+  {
+   "id": "h21",
+   "t": 2,
+   "lv": 4,
+   "k": "m",
+   "q": "Case: The CTO loves the demo but procurement stalls. What is the most likely gap?",
+   "a": "No business case or economic buyer alignment",
+   "y": "Technical enthusiasm does not release budget without a business case.",
+   "w": [
+    "The demo had too few slides",
+    "Your price was too low"
+   ]
+  },
+  {
+   "id": "h22",
+   "t": 2,
+   "lv": 5,
+   "k": "m",
+   "q": "Case: A competitor undercuts you by 20 percent. Strongest response?",
+   "a": "Reframe on total value and risk, then offer scoped options",
+   "y": "Compete on value and offer choices instead of racing on price.",
+   "w": [
+    "Match the price immediately",
+    "Criticise the competitor"
+   ]
+  },
+  {
+   "id": "h23",
+   "t": 2,
+   "lv": 4,
+   "k": "t",
+   "q": "True or false: Showing only the best case ROI makes a proposal more credible.",
+   "a": false,
+   "y": "Credibility comes from ranges, assumptions and sensitivity."
+  },
+  {
+   "id": "h24",
+   "t": 2,
+   "lv": 5,
+   "k": "t",
+   "q": "True or false: A fixed price bid with vague assumptions shifts risk to the vendor.",
+   "a": true,
+   "y": "Vague scope in a fixed price means the vendor absorbs the overruns."
+  },
+  {
+   "id": "h25",
+   "t": 2,
+   "lv": 4,
+   "k": "f",
+   "q": "The person who can approve the budget is the ____ buyer.",
+   "a": [
+    "economic"
+   ],
+   "y": "The economic buyer controls the budget."
+  },
+  {
+   "id": "h26",
+   "t": 2,
+   "lv": 4,
+   "k": "o",
+   "q": "Put the response to a large RFP in order.",
+   "a": [
+    "Qualify the opportunity",
+    "Plan the team and win themes",
+    "Draft solution and pricing",
+    "Review and risk check",
+    "Submit and prepare for clarifications"
+   ]
+  },
+  {
+   "id": "h27",
+   "t": 2,
+   "lv": 4,
+   "k": "x",
+   "q": "Match the document to its purpose.",
+   "a": [
+    [
+     "RFI",
+     "Gather information"
+    ],
+    [
+     "RFP",
+     "Request a formal proposal"
+    ],
+    [
+     "SOW",
+     "Define scope and deliverables"
+    ],
+    [
+     "SLA",
+     "Set service targets"
+    ]
+   ]
+  },
+  {
+   "id": "h28",
+   "t": 2,
+   "lv": 5,
+   "k": "b",
+   "q": "Who owns it in a cloud migration: Vendor, Client or Shared?",
+   "a": {
+    "Vendor": [
+     "Landing zone build",
+     "Migration runbooks"
+    ],
+    "Client": [
+     "Business sign off",
+     "Data ownership decisions"
+    ],
+    "Shared": [
+     "Cutover planning",
+     "Security governance"
+    ]
+   }
+  },
+  {
+   "id": "h29",
+   "t": 2,
+   "lv": 5,
+   "k": "d",
+   "q": "Tap the weakest link in this proposal flow.",
+   "a": "💰 Pricing with no assumptions",
+   "y": "Pricing without written assumptions leaves the scope open to dispute.",
+   "x": [
+    [
+     "🔍 Discovery"
+    ],
+    [
+     "🧩 Solution"
+    ],
+    [
+     "💰 Pricing with no assumptions"
+    ],
+    [
+     "📄 Proposal"
+    ]
+   ]
+  },
+  {
+   "id": "h30",
+   "t": 2,
+   "lv": 5,
+   "k": "s",
+   "q": "A client wants a fixed price for an unclear scope. How do you respond?",
+   "a": "Propose phases: a paid discovery to define scope, then a fixed price per phase, with written assumptions, change control and clear client responsibilities."
   }
- ]
+ ],
+ "retire": [],
+ "minLevel": {},
+ "notes": "retire lists question ids to remove. minLevel hides easier questions per track (0 Azure, 1 AI, 2 Presales), for example {\"0\":2}."
 }

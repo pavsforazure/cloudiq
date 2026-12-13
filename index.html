@@ -39,8 +39,63 @@ input,textarea{width:100%;font:600 17px system-ui;color:var(--ink);background:va
 .conf i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
 .pop{animation:pop .3s}@keyframes pop{50%{transform:scale(1.15)}}
+body{background:radial-gradient(circle at 50% -10%,#16396b 0,var(--bg) 55%) fixed}
+.qtop{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.qtop .x{background:none;border:0;color:var(--mut);font-size:24px;padding:4px 8px}
+.seg{flex:1;display:flex;gap:3px}.seg i{flex:1;height:8px;border-radius:4px;background:var(--card2)}.seg .d{background:var(--ok)}.seg .c{background:var(--sunc)}
+.cmb{font-weight:900;color:var(--mut)}.cmb.on{color:var(--sunc);animation:pulse 1s infinite}
+.who{display:flex;gap:6px;align-items:flex-end;margin:6px 0 14px}.who .nim{flex:none;margin:0;animation-duration:3s}
+.bubble.q{position:relative;flex:1;text-align:left;background:var(--card);border:2px solid var(--line);margin:0}
+.bubble.q::before{content:"";position:absolute;left:-10px;bottom:18px;border:8px solid transparent;border-right-color:var(--line);border-left:0}
+.bubble.q h2{font-size:20px;margin:6px 0 2px}
+.chips2{display:flex;gap:6px;flex-wrap:wrap}.chip{background:var(--card2);border-radius:20px;padding:2px 10px;font-size:12px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;color:var(--mut)}
+.btn[data-l]{display:flex;align-items:center;gap:12px}.btn[data-l]::before{content:attr(data-l);flex:none;width:32px;height:32px;border-radius:10px;border:2px solid var(--line);display:grid;place-items:center;font-weight:900;color:var(--mut);background:var(--bg)}
+.tf{display:flex;gap:12px}.tf .btn{flex:1;flex-direction:column;justify-content:center;text-align:center;font-size:20px;padding:20px 8px}
+.tf .btn[data-l]::before{width:44px;height:44px;font-size:22px;border-radius:50%}
+.stag>*{animation:slide .35s both}.stag>*:nth-child(2){animation-delay:.06s}.stag>*:nth-child(3){animation-delay:.12s}.stag>*:nth-child(4){animation-delay:.18s}
+@keyframes slide{from{opacity:0;transform:translateY(14px)}}
+.shake{animation:shake .4s}@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.btn.ok[data-l]::before{background:var(--ok);color:#06331f;border-color:var(--ok)}.btn.no[data-l]::before{background:var(--no);color:#3a0710;border-color:var(--no)}
+.xp{position:fixed;left:50%;top:26%;transform:translateX(-50%);font:900 28px system-ui;color:var(--sunc);animation:rise 1s forwards;z-index:9;pointer-events:none}
+@keyframes rise{to{transform:translate(-50%,-60px);opacity:0}}
+#fi{font-size:20px;text-align:center}.sheet b{font-size:20px}.sheet{max-height:75vh;overflow-y:auto}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.lnk{font:800 13px system-ui;color:var(--ink);background:rgba(255,255,255,.12);border:1px solid var(--line);border-radius:14px;padding:6px 12px;text-decoration:none}
+#app>*{animation:slide .3s both}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:6px 0 2px;margin:0 -4px}
+.top .chips .btn{padding:7px 4px;margin:6px 0 2px;font-size:14px}
+.hero{position:relative;height:112px;border-radius:20px;overflow:hidden;margin:8px 0;border:2px solid var(--line)}
+.hero .orb{position:absolute;width:30px;height:30px;border-radius:50%}
+.hero .st{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.2}}
+.cl{position:absolute;left:0;width:84px;height:24px;border-radius:24px;background:rgba(255,255,255,.7);animation:drift 46s linear infinite}
+.cl::before,.cl::after{content:"";position:absolute;border-radius:50%;background:inherit}.cl::before{left:12px;top:-13px;width:34px;height:34px}.cl::after{left:40px;top:-8px;width:26px;height:26px}
+.cl.c1{top:14%}.cl.c2{top:44%;animation-duration:62s;animation-delay:-20s;opacity:.7}.cl.c3{top:28%;animation-duration:78s;animation-delay:-45s;opacity:.5}
+@keyframes drift{from{transform:translateX(-120px)}to{transform:translateX(560px)}}
+.hero .land{position:absolute;right:12px;bottom:2px;font-size:54px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+.hero .htxt{position:absolute;left:14px;bottom:10px;display:flex;flex-direction:column;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.hero .htxt b{font-size:22px;font-weight:900}.hero .htxt span{font-size:12px;font-weight:700;opacity:.95}
+.map{position:relative;margin-top:8px}.mpath{position:absolute;left:0;top:0;pointer-events:none}
+.mpath path{fill:none;stroke-width:8;stroke-linecap:round}.pn{stroke:#27487c;stroke-dasharray:1 15}.pd{stroke:var(--ok)}
+.nd{position:absolute;transform:translate(-50%,-50%);width:66px;height:66px;border-radius:50%;padding:0;margin:0;display:grid;place-items:center;border:0;border-bottom:7px solid rgba(0,0,0,.35);color:#fff;background:var(--cc,#38bdf8);transition:transform .1s}
+.nd:active{transform:translate(-50%,-46%)}.nd.lock{background:#243a60;color:#6f88b3}.nd.done{background:var(--ok);color:#06331f}
+.nd.cur{width:82px;height:82px;color:#2b1d00;background:var(--sunc);animation:pulse 1.6s infinite}.nd.B{width:76px;height:76px}
+.ban{position:absolute;left:0;right:0;text-align:center;transform:translateY(-50%);z-index:1}
+.ban span{display:inline-block;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:4px 16px;font-weight:900}
+.nbm{position:absolute;transform:translate(-50%,-100%);pointer-events:none;z-index:3}
+.startbar{position:fixed;left:0;right:0;bottom:calc(76px + env(safe-area-inset-bottom,0px));padding:0 16px;max-width:480px;margin:auto;z-index:6}
+.startbar .btn{box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.wipe{position:fixed;inset:0;z-index:40;pointer-events:none;background:linear-gradient(90deg,#eaf6ff,#9bd3ff);transform:translateX(-112%);animation:wp .85s ease-in-out forwards}
+.wipe::after{content:"";position:absolute;right:-70px;top:0;bottom:0;width:140px;background:radial-gradient(circle at 0 40px,#9bd3ff 70px,transparent 71px) 0 0/140px 110px repeat-y}
+@keyframes wp{0%{transform:translateX(-112%)}45%,55%{transform:translateX(-6%)}100%{transform:translateX(112%)}}
+.toast{position:fixed;left:50%;bottom:160px;transform:translateX(-50%);background:var(--card2);border:2px solid var(--line);padding:10px 16px;border-radius:16px;font-weight:800;z-index:30;text-align:center;animation:slide .25s;max-width:86%}
+.pass{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}.pass div{text-align:center;border:2px dashed var(--line);border-radius:14px;padding:8px 2px;font-size:26px}.pass .got{border-style:solid;border-color:var(--ok);background:#12432f}.pass small{display:block;font-size:11px;font-weight:800;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important}}
 </style></head><body><div id="app"></div><nav id="nav"></nav>
-<script>
+<script>(()=>{
+const APPV=4;
+{let go=null;try{const o=JSON.parse(localStorage.getItem("ota")||"null");if(o&&o.html&&o.v>APPV){if(localStorage.getItem("otaTry")===String(o.v)&&localStorage.getItem("otaOk")!==String(o.v)){localStorage.removeItem("ota");localStorage.setItem("otaBad",String(o.v))}else{localStorage.setItem("otaTry",String(o.v));go=o.html}}}catch(e){}
+if(go){const run=()=>{document.open();document.write(go);document.close()};if(document.readyState==="complete")setTimeout(run,0);else addEventListener("load",()=>setTimeout(run,0));throw new Error("applying update")}}
 const U=[
 ["☁️ Identity and access","Entra ID answers who you are. RBAC answers what you can do. Azure Policy answers what is allowed to exist.",[
 ["Which tool blocks creating resources outside India regions?","Azure Policy","RBAC","Resource lock","Policy governs resource properties such as location."],
@@ -187,8 +242,8 @@ let AC;const ctx=()=>AC||(AC=new(window.AudioContext||window.webkitAudioContext)
 function tone(f,d=.15,type="sine",v=.15,t0=0,slide,force){if(!S.snd&&!force)return;try{const c=ctx(),o=c.createOscillator(),g=c.createGain(),t=c.currentTime+t0;o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05)}catch(e){}}
 const PENT=[523,587,659,784,880,1047,1175,1319];
 const sfx={tap:()=>tone(660,.05,"square",.04),ok:c=>{const f=PENT[Math.min(c,7)];tone(f,.2,"triangle");tone(f*1.5,.25,"sine",.08,.07)},bad:()=>tone(190,.3,"sawtooth",.09,0,90),win:()=>[523,659,784,1047,1319].forEach((f,i)=>tone(f,.35,"triangle",.14,i*.11)),flame:()=>tone(220,.6,"sine",.12,0,880)};
-let mt;function music(){clearInterval(mt);if(!S.mus)return;const ch=[[262,330,392],[220,262,330],[175,220,262],[196,247,294]];let i=0;const p=()=>ch[i++%4].forEach(f=>tone(f,3.8,"sine",.03,0,0,true));p();mt=setInterval(p,3600)}
 const buzz=(s="LIGHT")=>{if(!S.hap)return;try{(window._hp||(window._hp=Capacitor.registerPlugin("Haptics"))).impact({style:s})}catch(e){try{navigator.vibrate(s==="HEAVY"?60:20)}catch(x){}}};
+function floatXP(t){const e=document.createElement("div");e.className="xp";e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),1000)}
 function confetti(){const f=document.createElement("div");f.className="conf";for(let i=0;i<50;i++){const s=document.createElement("i");s.style.cssText=`left:${Math.random()*100}%;background:${["#ffc233","#38bdf8","#3ddc97","#ff6b6b","#a78bfa"][i%5]};animation-delay:${Math.random()*.6}s;animation-duration:${1.6+Math.random()}s`;f.appendChild(s)}document.body.appendChild(f);setTimeout(()=>f.remove(),3300)}
 // ---------- Nimbus, the original cloud guide
 function nimbus(m="happy",w=130){
@@ -210,51 +265,57 @@ if(list.length)await L.schedule({notifications:list});RS="ok";return true}catch(
 // ---------- question engine
 function bank(t){const a=T[t][2],z=T[t][3],o=[];
 for(let u=a;u<z;u++)U[u][2].forEach((q,j)=>o.push({id:u+"."+j,k:"m",lv:1,q:q[0],a:q[1],w:[q[2],q[3]],y:q[4]}));
-NQ.forEach((r,i)=>{if(r[0]===t)o.push({id:"n"+i,lv:r[1],k:r[2],q:r[3],a:r[4],y:r[5]||"",w:r[6]||[]})});QM().forEach(q=>{if(q.t===t)o.push({id:q.id,lv:q.lv||3,k:q.k,q:q.q,a:q.a,y:q.y||"",w:q.w||[],x:q.x})});return o}
-function pick(t){const L=S.lv[t];let b=bank(t).map(x=>{const s=S.st[x.id]||{n:0,c:0,w:0};let w=1+(s.n?0:1)+s.w*1.5-Math.min(s.c,3)*.2;if(Math.abs(x.lv-L)>1)w*=.25;return{x,w:Math.max(w,.1)}}),out=[];
+NQ.forEach((r,i)=>{if(r[0]===t)o.push({id:"n"+i,lv:r[1],k:r[2],q:r[3],a:r[4],y:r[5]||"",w:r[6]||[]})});QM().forEach(q=>{if(q.t===t)o.push({id:q.id,lv:q.lv||3,k:q.k,q:q.q,a:q.a,y:q.y||"",w:q.w||[],x:q.x,src:q.src})});return o.filter(q=>!RET.has(q.id)&&!(S.flag||[]).includes(q.id)&&q.lv>=(MINL[t]||1))}
+function pick(t,boss){const L=Math.min(5,S.lv[t]+(boss?1:0));const bk=bank(t),keep=bk.filter(x=>{const s=S.st[x.id];return!(s&&s.c>=3&&s.w===0&&x.lv<L)});let b=(keep.length>=20?keep:bk).map(x=>{const s=S.st[x.id]||{n:0,c:0,w:0};let w=1+(s.n?0:1)+s.w*1.5-Math.min(s.c,3)*.2;if(x.lv<L-1)w*=.05;else if(x.lv>L+1)w*=.25;if(boss&&(/^Case:/.test(x.q)||"oxbd".includes(x.k)))w*=2.5;return{x,w:Math.max(w,.1)}}),out=[];
 while(out.length<20&&b.length){let r=Math.random()*b.reduce((p,c)=>p+c.w,0),i=0;for(;i<b.length-1&&(r-=b[i].w)>0;i++);out.push(b.splice(i,1)[0].x)}
 return out.sort((p,q)=>p.lv-q.lv)}
-const hud=()=>`<div class="hud"><span>🔥 ${S.streak}</span><span>🛡️ ${S.shield}</span><span>⭐ ${S.xp}</span></div>`;
-function tabs(){nav.style.display="flex";nav.innerHTML=[["learn","🏠","Learn"],["review","🔁","Review"],["me","👤","Me"]].map(x=>`<button data-x="${x[0]}" class="${S.tab===x[0]?"on":""}"><span>${x[1]}</span>${x[2]}</button>`).join("");
+const hud=()=>`<div class="hud"><span>${ic("flame",22)} ${S.streak}</span><span>${ic("shield",22)} ${S.shield}</span><span>${ic("bolt",22)} ${S.xp}</span></div>`;
+function tabs(){nav.style.display="flex";nav.innerHTML=[["learn","home","Journey"],["review","loop","Review"],["me","user","Me"]].map(x=>`<button data-x="${x[0]}" class="${S.tab===x[0]?"on":""}"><span>${ic(x[1],26)}</span>${x[2]}</button>`).join("");
 nav.querySelectorAll("button").forEach(b=>b.onclick=()=>{sfx.tap();buzz();S.tab=b.dataset.x;save();show()})}
-function show(){tabs();({learn,review,me})[S.tab]();scrollTo(0,0)}
+function show(){tabs();scrollTo(0,0);({learn:journey,review,me})[S.tab]();if(S.mus&&(MOOD!=="home"||!mt))music("home")}
 function learn(){const t=S.trk,L=S.lv[t],done=S.last===dn(),h=new Date().getHours(),mood=done?"proud":h>=21?"worried":"happy";
 const say=done?"Flame is safe! Come back tomorrow, or practise more.":h>=21?"Hurry! Your streak is in danger.":"Ready to climb the tower?";
-app.innerHTML=hud()+nimbus(mood)+`<div class="bubble">${say}</div><div class="chips">${T.map((x,k)=>`<button class="btn ${k===t?"on":""}" data-k="${k}">${x[1]} ${x[0]}</button>`).join("")}</div><div class="tower">${[5,4,3,2,1].map(f=>`<div class="f ${f<L?"clear":f===L?"cur":"lock"}"><span>Floor ${f}: ${LV[f]}</span><span>${f<L?"✓":f===L?"◀ you":"🔒"}</span></div>`).join("")}</div><p class="meta" style="text-align:center">Score 70 percent or more to climb a floor</p><button class="btn go" id="go">Start 20 questions</button>`;
+app.innerHTML=hud()+(pend()?'<button class="btn sky" id="ub">⬆️ Update ready: tap to restart</button>':"")+nimbus(mood)+`<div class="bubble">${say}</div><div class="chips">${T.map((x,k)=>`<button class="btn ${k===t?"on":""}" data-k="${k}">${x[1]} ${x[0]}</button>`).join("")}</div><div class="tower">${[5,4,3,2,1].map(f=>`<div class="f ${f<L?"clear":f===L?"cur":"lock"}"><span>Floor ${f}: ${LV[f]}</span><span>${f<L?"✓":f===L?"◀ you":"🔒"}</span></div>`).join("")}</div><p class="meta" style="text-align:center">Score 70 percent or more to climb a floor</p><button class="btn go" id="go">Start 20 questions</button>`;
 app.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{sfx.tap();buzz();S.trk=+b.dataset.k;save();learn()});
+if($("ub"))$("ub").onclick=()=>location.reload();
 $("go").onclick=()=>{sfx.tap();buzz("MEDIUM");play(pick(t),{t,mode:"day"})}}
 function review(){const all=[0,1,2].flatMap(k=>bank(k)),weak=all.filter(q=>S.st[q.id]&&S.st[q.id].w>0).sort((a,b)=>S.st[b.id].w-S.st[a.id].w).slice(0,10);
 app.innerHTML=hud()+nimbus(weak.length?"worried":"proud")+`<div class="bubble">${weak.length?`${weak.length} tricky ones need love. Let's fix them!`:"Nothing weak right now. Do a daily session and I will find new ones."}</div>`+(weak.length?`<button class="btn go" id="go">Fix my weak spots</button>`:"");
 if(weak.length)$("go").onclick=()=>{sfx.tap();play(weak,{mode:"review"})}}
 function me(){const rows=T.map((x,k)=>{const b=bank(k).filter(q=>S.st[q.id]),n=b.reduce((p,q)=>p+S.st[q.id].n,0),c=b.reduce((p,q)=>p+S.st[q.id].c,0);return `<div class="card"><b>${x[1]} ${x[0]}</b><br>Floor ${S.lv[k]} of 5 · accuracy ${n?Math.round(100*c/n):0} percent over ${n} answers</div>`}).join("");
 const tg=(k,l)=>`<button class="btn" data-g="${k}">${l}: ${S[k]?"On":"Off"}</button>`;
-app.innerHTML=hud()+nimbus("happy",90)+rows+tg("snd","Sound effects")+tg("mus","Background music")+tg("hap","Haptics")+`<button class="btn" id="tn">Test a reminder in 5 seconds</button><button class="btn" id="ex">Make reminders exact</button><button class="btn" id="qs">Check for new questions</button><p class="meta" id="qi"></p><button class="btn" id="bk">Backup and report</button><div id="bx"></div>`;
+app.innerHTML=hud()+nimbus("happy",90)+rows+passport()+tg("snd","Sound effects")+tg("mus","Background music")+tg("hap","Haptics")+`<button class="btn" id="tn">Test a reminder in 5 seconds</button><button class="btn" id="ex">Make reminders exact</button><button class="btn" id="qs">Check for new questions</button><p class="meta" id="qi"></p><div class="card"><b>Microsoft Learn tools</b><p class="meta" style="text-transform:none;font-weight:600">Needs your Anthropic API key. It is stored only on this phone.</p><input id="ak" type="password" placeholder="Anthropic API key"><input id="gt" placeholder="Topic, for example Azure Front Door (optional)"><button class="btn sky" id="gn">Create questions from Microsoft Learn</button><p class="meta" id="gs" style="text-transform:none"></p></div><button class="btn" id="up">Check for app update</button><p class="meta" id="uv"></p><button class="btn" id="bk">Backup and report</button><div id="bx"></div>`;
 app.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{S[b.dataset.g]=!S[b.dataset.g];save();music();sfx.tap();me()});
 $("tn").onclick=async()=>{$("tn").textContent=(await remind(true))?"Scheduled! Lock your phone and wait 5 seconds":RS};
 const qi=()=>$("qi").textContent=QM().length+" questions in your library"+(S.qn?". Last checked "+new Date(S.qn).toLocaleString():"");qi();
 $("qs").onclick=async()=>{$("qs").textContent="Checking...";const r=await syncQ();$("qs").textContent=r==="ok"?"Library updated ✓":"Could not update: "+r;qi()};
 $("ex").onclick=async()=>{const L=LN();try{const s=await L.checkExactNotificationSetting();if(s.exact_alarm==="granted")$("ex").textContent="Exact reminders already allowed ✓";else await L.changeExactNotificationSetting()}catch(e){$("ex").textContent="Not needed on this phone"}};
-$("bk").onclick=()=>{let t="CloudIQ report for my next questions:\n";T.forEach((x,k)=>{const b=bank(k).filter(q=>S.st[q.id]);t+=`${x[0]}: floor ${S.lv[k]}\n`;b.filter(q=>S.st[q.id].w>0).sort((p,q)=>S.st[q.id].w-S.st[p.id].w).slice(0,6).forEach(q=>t+=`  Weak: ${q.q}\n`)});
+$("ak").value=localStorage.getItem("ck")?"saved":"";$("ak").onchange=()=>{const v=$("ak").value.trim();if(v&&v!=="saved"){localStorage.setItem("ck",v);$("ak").value="saved"}};
+$("gn").onclick=async()=>{$("gs").textContent="Searching Microsoft Learn. This can take a minute...";try{const n=await gen($("gt").value.trim());$("gs").textContent=n+" new questions added, each with a Microsoft Learn source";qi()}catch(e){$("gs").textContent="Failed: "+(e.message||e)}};
+$("uv").textContent="App version "+APPV;
+$("up").onclick=async()=>{$("up").textContent="Checking...";const r=await checkOTA();if(r==="new"){$("up").textContent="Update found. Restarting...";setTimeout(()=>location.reload(),800)}else $("up").textContent=r==="latest"?"You have the latest version ✓":"Could not check: "+r};
+$("bk").onclick=()=>{let t="CloudIQ report for my next questions:\n"+(S.flag&&S.flag.length?"Flagged as wrong or outdated: "+S.flag.join(", ")+"\n":"");T.forEach((x,k)=>{const b=bank(k).filter(q=>S.st[q.id]);t+=`${x[0]}: floor ${S.lv[k]}\n`;b.filter(q=>S.st[q.id].w>0).sort((p,q)=>S.st[q.id].w-S.st[p.id].w).slice(0,6).forEach(q=>t+=`  Weak: ${q.q}\n`)});
 $("bx").innerHTML=`<div class="card">Paste this text to Claude to get harder questions on your weak spots.</div><textarea id="rt" rows="9" readonly></textarea><p class="meta">Full backup</p><textarea id="bj" rows="4"></textarea><button class="btn sky" id="im">Restore from backup text</button>`;
 $("rt").value=t;$("bj").value=JSON.stringify(S);$("im").onclick=()=>{try{S=Object.assign(S,JSON.parse($("bj").value));save();show()}catch(e){$("im").textContent="That text is not a valid backup"}}}}
 // ---------- playing a session
 let SX;
-function play(qs,o){SX={qs,i:0,ok:0,combo:0,best:0,...o};nav.style.display="none";ask()}
+function play(qs,o){SX={qs,i:0,ok:0,combo:0,best:0,...o};nav.style.display="none";if(S.mus)music("quiz");ask()}
 function ask(){const x=SX.qs[SX.i],n=SX.qs.length;
 const kind=x.q.startsWith("Case:")?"Case study":{m:"Multiple choice",t:"True or false",f:"Fill in the blank",s:"Explain in your words",o:"Put in order",x:"Match the pairs",b:"Sort it out",d:"Tap the diagram"}[x.k];
-app.innerHTML=`<div class="bar"><i style="width:${100*SX.i/n}%"></i></div><div class="hud"><span>🔥 ${SX.combo>1?"combo x"+SX.combo:S.streak}</span><span class="meta">${SX.i+1} of ${n}</span></div><p class="meta">${kind} · ${LV[x.lv]}</p><h2>${x.q}</h2><div id="in"></div><div id="fb"></div>`;
-const el=$("in");
+app.innerHTML=`<div class="qtop"><button class="x" id="qx" aria-label="Leave session">✕</button><div class="seg">${Array.from({length:n},(_,k)=>`<i class="${k<SX.i?"d":k===SX.i?"c":""}"></i>`).join("")}</div><span class="cmb ${SX.combo>1?"on":""}">🔥${SX.combo>1?SX.combo:""}</span></div><div class="who">${nimbus("happy",74)}<div class="bubble q"><div class="chips2"><span class="chip">${kind}</span><span class="chip">${"★".repeat(x.lv)}${"☆".repeat(5-x.lv)}</span></div><h2>${x.q}</h2></div></div><div id="in"></div><div id="fb"></div>`;
+const el=$("in");if(x.k==="m"||x.k==="t")el.classList.add("stag");
+$("qx").onclick=()=>{let go=true;try{go=confirm("Leave this session? Progress in it will be lost.")}catch(e){}if(go){S.tab="learn";show()}};
 const btn=(txt,fn,cls,par)=>{const b=document.createElement("button");b.textContent=txt;b.className="btn "+(cls||"");b.onclick=()=>{sfx.tap();fn()};(par||el).appendChild(b);return b};
 const done=(ok,ans)=>{
-document.querySelectorAll("#in button,#in input,#in textarea").forEach(b=>{b.disabled=true;if(b.textContent===ans)b.classList.add("ok")});
+const ae=document.activeElement;document.querySelectorAll("#in button,#in input,#in textarea").forEach(b=>{b.disabled=true;if(b.textContent===ans)b.classList.add("ok")});if(!ok&&ae&&ae.tagName==="BUTTON"&&ae.closest("#in"))ae.classList.add("no","shake");
 const s=S.st[x.id]=S.st[x.id]||{n:0,c:0,w:0};s.n++;
-if(ok){s.c++;s.w=Math.max(0,s.w-1);SX.ok++;SX.combo++;SX.best=Math.max(SX.best,SX.combo);S.xp+=10+2*x.lv;sfx.ok(SX.combo-1);buzz()}else{s.w++;SX.combo=0;sfx.bad();buzz("HEAVY")}
+if(ok){s.c++;s.w=Math.max(0,s.w-1);SX.ok++;SX.combo++;SX.best=Math.max(SX.best,SX.combo);S.xp+=10+2*x.lv;floatXP("+"+(10+2*x.lv)+" XP");sfx.ok(SX.combo-1);buzz()}else{s.w++;SX.combo=0;sfx.bad();buzz("HEAVY")}
 save();
 $("fb").innerHTML=`<div class="sheet ${ok?"ok":"no"}"><div class="row">${nimbus(ok?"proud":"worried",64)}<div><b>${ok?["Nice one!","Sharp!","Yes!","You nailed it!"][SX.ok%4]:"Not quite."}</b><br>${ok||x.k==="s"?"":"Answer: "+ans+". "}${x.y}</div></div></div>`;
-const bt=btn("Continue",()=>SX.i+1<n?(SX.i++,ask()):finish(),ok?"go":"sky",$("fb").firstChild);bt.style.marginTop="12px"};
+addTools(x);const bt=btn("Continue",()=>SX.i+1<n?(SX.i++,ask()):finish(),ok?"go":"sky",$("fb").firstChild);bt.style.marginTop="12px"};
 const norm=v=>String(v).toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
-if(x.k==="m")shuffle([x.a,...x.w]).forEach(o=>btn(o,()=>done(o===x.a,x.a)));
-else if(x.k==="t")["True","False"].forEach(o=>btn(o,()=>done((o==="True")===x.a,x.a?"True":"False")));
+if(x.k==="m")shuffle([x.a,...x.w]).forEach((o,i)=>{btn(o,()=>done(o===x.a,x.a)).dataset.l="ABCD"[i]});
+else if(x.k==="t"){el.classList.add("tf");["True","False"].forEach(o=>{btn(o,()=>done((o==="True")===x.a,x.a?"True":"False")).dataset.l=o==="True"?"✔":"✖"})}
 else if(x.k==="f"){el.insertAdjacentHTML("beforeend",'<input id="fi" autocomplete="off" placeholder="Type your answer">');btn("Check",()=>{const v=norm($("fi").value);done(v.length>1&&x.a.some(a=>v.includes(norm(a))),x.a[0])},"go")}
 else if(x.k==="o"){let ch=[];const pool=shuffle(x.a);const dr=()=>{el.innerHTML='<p class="meta">Tap the steps in the right order. Tap a numbered step to undo.</p>';ch.forEach((t,i)=>btn(`${i+1}. ${t}`,()=>{ch.splice(i,1);dr()},"sky",el));pool.filter(t=>!ch.includes(t)).forEach(t=>btn(t,()=>{ch.push(t);dr()},"",el));if(ch.length===pool.length)btn("Check",()=>done(ch.join("|")===x.a.join("|"),x.a.join(", then ")),"go",el)};dr()}
 else if(x.k==="x"){const L=x.a.map(p=>p[0]),R=shuffle(x.a.map(p=>p[1])),cols=["#38bdf8","#ffc233","#3ddc97","#a78bfa","#ff8a65","#f06292"];let sel=null,m={};const dr=()=>{el.innerHTML='<p class="meta">Tap an item on the left, then its match on the right</p><div style="display:flex;gap:10px"><div style="flex:1"></div><div style="flex:1"></div></div>';const cs=el.querySelector("div").children;
@@ -271,16 +332,106 @@ if(SX.mode==="day"){const t=SX.t;
 if(S.sess[t]!==dn()){S.sess[t]=dn();if(pct>=70&&S.lv[t]<5){S.lv[t]++;msg=`Floor up! Tomorrow starts on floor ${S.lv[t]}.`}else if(pct<50&&S.lv[t]>1){S.lv[t]--;msg=`Back to floor ${S.lv[t]} to rebuild confidence.`}else msg=`Staying on floor ${S.lv[t]}.`}
 if(S.last!==dn()){S.last=dn();S.streak++;grew=true;if(S.streak%7===0){S.shield++;shield=true}}}
 else msg="Weak spots reviewed. Nice work!";
+let jm="";if(SX.mode==="day"&&SX.stop!==undefined&&SX.stop===S.jp){if(pct>=(SX.boss?70:60)){S.jp++;S.moved=1;jm=SX.boss?"🏆 Client meeting won! On to the next city.":"✈️ Nimbus flies to the next stop!";tourCheck()}else jm=SX.boss?"The client wants more. Try the meeting again.":"Score 60 percent or more to move to the next stop."}
 save();remind();
-app.innerHTML=hud()+nimbus(pct>=50?"proud":"happy",150)+`<h1 style="text-align:center">${pct>=70?"Brilliant!":"Session done!"}</h1><div class="card"><b>${SX.ok} of ${n} correct (${pct} percent)</b><br>Best combo: ${SX.best}<br>${msg}${grew?`<br>🔥 Streak is now ${S.streak} days.`:""}${shield?"<br>🛡️ You earned a Streak Shield!":""}</div><button class="btn go" id="h">Back home</button>`;
-$("h").onclick=()=>{S.tab="learn";save();show()};
+app.innerHTML=hud()+nimbus(pct>=50?"proud":"happy",150)+`<h1 style="text-align:center">${pct>=70?"Brilliant!":"Session done!"}</h1><div class="card"><b>${SX.ok} of ${n} correct (${pct} percent)</b><br>Best combo: ${SX.best}<br>${msg}${jm?"<br>"+jm:""}${grew?`<br>🔥 Streak is now ${S.streak} days.`:""}${shield?"<br>🛡️ You earned a Streak Shield!":""}</div><button class="btn go" id="h">Back home</button>`;
+$("h").onclick=()=>wipe(()=>{S.tab="learn";save();show()});
 tabs();nav.style.display="none";sfx.win();if(grew)setTimeout(sfx.flame,700);buzz("HEAVY");if(pct>=50)confetti()}
 document.addEventListener("click",()=>{if(S.mus&&!mt)music()},{once:true});
+let RET=new Set(),MINL={};try{const c=JSON.parse(localStorage.getItem("cr")||"{}");RET=new Set(c.retire||[]);MINL=c.minLevel||{}}catch(e){}
 const VQ=[{"id": "v1", "t": 0, "lv": 2, "k": "o", "q": "Put a web request in order, from the user inward.", "a": ["User browser", "Azure Front Door", "App Service", "Azure SQL Database"]}, {"id": "v2", "t": 1, "lv": 2, "k": "o", "q": "Put the RAG steps in order.", "a": ["Split documents into chunks", "Create embeddings", "Store them in a vector index", "Retrieve the best matches for a question", "Send matches and question to the LLM"]}, {"id": "v3", "t": 2, "lv": 2, "k": "o", "q": "Put the presales cycle in order.", "a": ["Discovery", "Solution design", "Proposal and pricing", "Demo or POC", "Negotiation and close"]}, {"id": "v4", "t": 0, "lv": 2, "k": "x", "q": "Match each need to the Azure service.", "a": [["Run code on events", "Azure Functions"], ["Store unstructured files", "Blob Storage"], ["Global NoSQL database", "Cosmos DB"], ["Private link to Azure", "ExpressRoute"]]}, {"id": "v5", "t": 1, "lv": 2, "k": "x", "q": "Match each term to what it does.", "a": [["Embeddings", "Turn text into vectors"], ["Retrieval", "Find relevant chunks"], ["Guardrails", "Block unsafe output"], ["Evaluation", "Measure answer quality"]]}, {"id": "v6", "t": 0, "lv": 1, "k": "b", "q": "Sort each service: IaaS, PaaS or SaaS?", "a": {"IaaS": ["Virtual Machines", "Managed Disks"], "PaaS": ["App Service", "Azure SQL Database"], "SaaS": ["Microsoft 365", "Dynamics 365"]}}, {"id": "v7", "t": 1, "lv": 3, "k": "b", "q": "Which approach fits each need: RAG or Fine tuning?", "a": {"RAG": ["Answer from today's policy documents", "Cite the source page"], "Fine tuning": ["Match a brand writing style", "Learn a fixed output format"]}}, {"id": "v8", "t": 2, "lv": 2, "k": "b", "q": "Functional or non functional requirement?", "a": {"Functional": ["Users can export reports", "Admin can reset passwords"], "Non functional": ["Pages load in 2 seconds", "99.9 percent uptime"]}}, {"id": "v9", "t": 0, "lv": 3, "k": "d", "q": "This app must survive a server failure. Tap the single point of failure.", "x": [["👤 Users"], ["⚖️ Load Balancer"], ["🖥️ VM 1", "🖥️ VM 2"], ["🗄️ Single SQL Server"]], "a": "🗄️ Single SQL Server", "y": "Two VMs behind a load balancer survive a failure, but one database does not."}, {"id": "v10", "t": 1, "lv": 2, "k": "d", "q": "Tap the component that stores the document embeddings.", "x": [["👤 User question"], ["🔎 Retriever", "📚 Vector index"], ["🤖 LLM"], ["💬 Answer"]], "a": "📚 Vector index", "y": "The vector index holds embeddings for similarity search."}, {"id": "v11", "t": 2, "lv": 3, "k": "d", "q": "Tap the tier that holds customer data and needs encryption at rest.", "x": [["👤 Client users"], ["🛡️ Firewall"], ["🕸️ Web tier"], ["🗄️ Database"]], "a": "🗄️ Database", "y": "Data at rest lives in the database tier."}];
-let REM=[];try{REM=JSON.parse(localStorage.getItem("cq")||"[]")}catch(e){}
+let REM=[],GEN=[];try{REM=JSON.parse(localStorage.getItem("cq")||"[]")}catch(e){}try{GEN=JSON.parse(localStorage.getItem("cg")||"[]")}catch(e){}
 const QURL="https://raw.githubusercontent.com/pavsforazure/cloudiq/main/questions.json";
 function validQ(q){try{if(!q||!q.id||q.t>2||q.t<0||!q.q)return false;const a=q.a;switch(q.k){case"m":return typeof a==="string"&&Array.isArray(q.w)&&q.w.length>=2;case"t":return typeof a==="boolean";case"f":return Array.isArray(a)&&a.length>0;case"s":return typeof a==="string";case"o":return Array.isArray(a)&&a.length>=2;case"x":return Array.isArray(a)&&a.length>=2&&a.every(p=>Array.isArray(p)&&p.length===2);case"b":return a&&typeof a==="object"&&Object.keys(a).length>=2;case"d":return typeof a==="string"&&Array.isArray(q.x)&&q.x.some(r=>r.includes(a))}}catch(e){}return false}
-const QM=()=>{const m=new Map();VQ.concat(REM).forEach(q=>{if(validQ(q))m.set(q.id,q)});return[...m.values()]};
-async function syncQ(){try{const r=await fetch(QURL+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)return"HTTP "+r.status;const j=await r.json();if(!Array.isArray(j.questions))return"bad file";REM=j.questions;localStorage.setItem("cq",JSON.stringify(REM));S.qn=Date.now();save();return"ok"}catch(e){return"offline"}}
-show();remind();syncQ();
+const QM=()=>{const m=new Map();VQ.concat(REM,GEN).forEach(q=>{if(validQ(q))m.set(q.id,q)});return[...m.values()]};
+
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const OURL="https://raw.githubusercontent.com/pavsforazure/cloudiq/main/index.html";
+const pend=()=>{try{const o=JSON.parse(localStorage.getItem("ota")||"null");return o&&o.v>APPV?o.v:0}catch(e){return 0}};
+async function checkOTA(){try{const r=await fetch(OURL+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)return"HTTP "+r.status;const h=await r.text(),m=h.match(/const APPV=(\d+);/);if(!m||!h.includes("</html>"))return"bad file";const v=+m[1];if(v<=APPV||v===+localStorage.getItem("otaBad"))return"latest";localStorage.setItem("ota",JSON.stringify({v,html:h}));return"new"}catch(e){return"offline"}}
+async function claude(prompt,maxTok){const key=localStorage.getItem("ck");if(!key)throw new Error("add your API key in the Me tab first");
+const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},body:JSON.stringify({model:localStorage.getItem("cm")||"claude-sonnet-5-5",max_tokens:maxTok,tools:[{type:"web_search_20250305",name:"web_search",max_uses:5,allowed_domains:["learn.microsoft.com"]}],messages:[{role:"user",content:prompt}]})});
+const j=await r.json();if(!r.ok)throw new Error((j.error&&j.error.message)||r.status);return j}
+const atext=j=>(j.content||[]).filter(b=>b.type==="text").map(b=>b.text).join("");
+function srcLinks(j){const u=new Set();(j.content||[]).forEach(b=>(b.citations||[]).forEach(c=>{if(c.url&&c.url.startsWith("https://learn.microsoft.com"))u.add(c.url)}));return[...u].slice(0,3).map((x,i)=>`<a class="lnk" target="_blank" rel="noopener" href="${esc(x)}">source ${i+1}</a>`).join(" ")}
+function ansText(x){return x.k==="t"?(x.a?"True":"False"):x.k==="f"?x.a[0]:x.k==="o"?x.a.join(", then "):x.k==="x"?x.a.map(p=>p[0]+" = "+p[1]).join("; "):x.k==="b"?JSON.stringify(x.a):x.a}
+function addTools(x){const sh=$("fb").firstChild;if(!sh)return;const row=document.createElement("div");row.className="tools";
+const u=x.src||"https://learn.microsoft.com/en-us/search/?terms="+encodeURIComponent(x.q.replace(/____/g,"").slice(0,120));
+row.innerHTML=`<a class="lnk" target="_blank" rel="noopener" href="${esc(u)}">📖 Microsoft Learn</a><button class="lnk" id="vf">🔎 Verify</button><div id="vr" style="flex-basis:100%;font-weight:600;font-size:14px"></div>`;sh.appendChild(row);
+$("vf").onclick=async()=>{const o=$("vr");o.textContent="Checking Microsoft Learn...";try{const j=await claude(`Question: ${x.q}\nAnswer taught: ${ansText(x)}\nExplanation: ${x.y||""}\nUsing only learn.microsoft.com, check whether this matches current Microsoft documentation. Reply in at most 3 short sentences. Start with exactly one word: CORRECT, OUTDATED, WRONG or UNSURE.`,1000),t=atext(j);o.innerHTML=esc(t)+" "+srcLinks(j)+(/^\s*(OUTDATED|WRONG)/i.test(t)?' <button class="lnk" id="fl">🚩 Flag it</button>':"");const f=$("fl");if(f)f.onclick=()=>{S.flag=(S.flag||[]).concat(x.id);save();f.textContent="Flagged ✓"}}catch(e){o.textContent="Could not verify: "+(e.message||e)}}}
+async function gen(topic){const t=S.trk,L=Math.min(5,S.lv[t]+1);
+const focus=["Azure administrator and architect topics (AZ 104 and AZ 305)","Azure AI services, Azure OpenAI, RAG, agents and responsible AI","Azure Well Architected Framework, Cloud Adoption Framework and Azure Architecture Center guidance for solution architects"][t];
+const j=await claude(`Search learn.microsoft.com for: ${topic||focus}. Then write 6 exam style learning questions grounded only in what you found, at difficulty level ${L} of 5. Mix the kinds. Return ONLY a JSON array of objects, with no prose and no code fences. Each object has: "k" (m, t, f, s, o, x, b or d), "lv" (${L}), "q", "a", "y" (one sentence explaining why), "src" (the learn.microsoft.com URL you used). Formats: m has a as the correct answer string and w as an array of exactly 2 wrong strings. t has a as true or false. f has ____ in q and a as an array of accepted lowercase answers. s has a as a model answer string. o has a as the correct ordered array of 3 to 5 steps. x has a as an array of 4 [left,right] pairs. b has a as an object mapping 2 or 3 bucket names to arrays of 2 items. d has x as an array of rows, each row an array of labels starting with an emoji, and a as the exact label to tap. Do not use dashes as punctuation.`,4000);
+const m=atext(j).match(/\[\s*\{[\s\S]*\}\s*\]/);if(!m)throw new Error("no questions returned");const arr=JSON.parse(m[0]),st=Date.now().toString(36),good=[];
+arr.forEach((q,i)=>{q.t=t;q.id="g"+st+i;q.lv=Math.max(1,Math.min(5,+q.lv||L));if(validQ(q)&&/learn\.microsoft\.com/.test(q.src||""))good.push(q)});
+GEN=GEN.concat(good);localStorage.setItem("cg",JSON.stringify(GEN));return good.length}
+
+S.jp=S.jp||0;S.round=S.round||1;
+const CITIES=[{n:"Pune",e:"🏯",c:"#ffb74d",t:"Where the journey starts"},{n:"Mumbai",e:"🌉",c:"#4dd0e1",t:"Gateway to the cloud"},{n:"Dubai",e:"🏙️",c:"#f6a04d",t:"Scaling up fast"},{n:"London",e:"🎡",c:"#8ea2ff",t:"Case study capital"},{n:"Zurich",e:"🏔️",c:"#7ad0ff",t:"Precision and security"},{n:"Toronto",e:"🗼",c:"#ff7b8a",t:"The AI frontier"},{n:"Seattle",e:"🌲",c:"#5fd39a",t:"The architect's harbour"},{n:"Redmond",e:"🏆",c:"#ffd54a",t:"The final summit"}];
+const ST=["L","L","C","L","B"],NST=CITIES.length*5;
+function ic(n,s=24){const P={
+flame:'<path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z" fill="#ffc233"/><path d="M12 11c1 2 3 3 3 5a3 3 0 0 1-6 0c0-1 1-2 1-3 1 0 2 0 2-2z" fill="#ff8a1f"/>',
+shield:'<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="#38bdf8"/><path d="M12 6l4 1.5V11c0 2.8-1.7 5-4 6.2" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>',
+bolt:'<path d="M13 2L5 13h6l-1 9 8-11h-6z" fill="#ffc233"/>',
+home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="currentColor"/>',
+loop:'<path d="M4 12a8 8 0 0 1 14-5l2-2v6h-6l2.3-2.3A5 5 0 0 0 7 12zM20 12a8 8 0 0 1-14 5l-2 2v-6h6l-2.3 2.3A5 5 0 0 0 17 12z" fill="currentColor"/>',
+user:'<circle cx="12" cy="8" r="4.5" fill="currentColor"/><path d="M3.5 21c.6-4.5 4-7 8.5-7s7.9 2.5 8.5 7z" fill="currentColor"/>',
+star:'<path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="currentColor"/>',
+check:'<path d="M4.5 12.5l5 5 10-11" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>',
+lock:'<rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/>',
+chest:'<path d="M3 10a9 7 0 0 1 18 0z" fill="#d98c2b"/><rect x="3" y="10" width="18" height="10" rx="2" fill="#b86f1c"/><rect x="10.5" y="9" width="3" height="5" rx="1" fill="#ffc233"/>',
+crown:'<path d="M3 8l4.5 4L12 4l4.5 8L21 8l-2 11H5z" fill="#ffc233"/><rect x="5" y="19" width="14" height="2.5" rx="1" fill="#e09a00"/>',
+music:'<path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="3" fill="currentColor"/><circle cx="17.5" cy="16" r="3" fill="currentColor"/>'};
+return `<svg viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true" style="vertical-align:middle">${P[n]||""}</svg>`}
+function skyTheme(){const d=new Date(),h=d.getHours()+d.getMinutes()/60;
+if(h>=5&&h<8)return{k:"dawn",a:"#7a3f6e",b:"#d9724f",c:"#ffd08a",x:(h-5)/3};
+if(h>=8&&h<17)return{k:"day",a:"#1e6fd0",b:"#4aa8ff",c:"#bfe6ff",x:(h-8)/9};
+if(h>=17&&h<20)return{k:"dusk",a:"#2a2060",b:"#c2562f",c:"#ffb366",x:(h-17)/3};
+return{k:"night",a:"#050b1f",b:"#0e2250",c:"#1b3a73",x:(h>=20?h-20:h+4)/9}}
+function hero(){const s=skyTheme(),c=CITIES[Math.min(7,Math.floor(S.jp/5))],n=s.k==="night";
+const stars=n?Array.from({length:22},(_,i)=>`<i class="st" style="left:${(i*37)%100}%;top:${(i*53)%60}%;animation-delay:${(i%7)*.4}s"></i>`).join(""):"";
+const o=n?"#f4f1d0":"#ffd54a";
+return `<div class="hero" style="background:linear-gradient(180deg,${s.a},${s.b} 60%,${s.c})">${stars}<div class="orb" style="left:${8+s.x*76}%;top:${60-Math.sin(s.x*Math.PI)*46}%;background:${o};box-shadow:0 0 30px ${o}"></div><div class="cl c1"></div><div class="cl c2"></div><div class="cl c3"></div><div class="land">${c.e}</div><div class="htxt"><b>${c.n}</b><span>${c.t}</span><span>Stop ${Math.min(S.jp+1,NST)} of ${NST} · Round ${S.round}</span></div></div>`}
+function toast(m){const e=document.createElement("div");e.className="toast";e.textContent=m;document.body.appendChild(e);setTimeout(()=>e.remove(),1900)}
+function wipe(fn){if(typeof matchMedia==="function"&&matchMedia("(prefers-reduced-motion: reduce)").matches){fn();return}const e=document.createElement("div");e.className="wipe";document.body.appendChild(e);sfx.whoosh();setTimeout(fn,380);setTimeout(()=>e.remove(),900)}
+sfx.whoosh=()=>tone(260,.55,"sine",.05,0,1400);
+function tourCheck(){if(S.jp>=NST){S.round++;S.jp=0;S.moved=0;S.tourDone=1}}
+function claimChest(){S.xp+=30;S.jp++;S.moved=1;tourCheck();save();sfx.win();confetti();toast("Chest opened: +30 XP!");wipe(()=>show())}
+function startStop(){const i=S.jp,ty=ST[i%5];if(ty==="C"){claimChest();return}sfx.tap();buzz("MEDIUM");wipe(()=>play(pick(S.trk,ty==="B"),{t:S.trk,mode:"day",boss:ty==="B",stop:i}))}
+function journeyMap(){const Y=88,H=NST*Y+150,dx=[0,60,84,60,0,-60,-84,-60],pos=i=>({x:dx[i%8],y:H-(70+i*Y)});
+let m=`<div class="map" id="map" style="height:${H}px"><svg id="mp" class="mpath" width="100%" height="${H}"></svg>`;
+CITIES.forEach((c,k)=>{m+=`<div class="ban" style="top:${H-(70+k*5*Y)+Y/2}px"><span>${c.e} ${c.n}</span></div>`});
+for(let i=0;i<NST;i++){const p=pos(i),ty=ST[i%5],st=i<S.jp?"done":i===S.jp?"cur":"lock",icon=st==="lock"?"lock":st==="done"?"check":ty==="C"?"chest":ty==="B"?"crown":"star";
+m+=`<button class="nd ${st} ${ty}" data-i="${i}" style="left:calc(50% + ${p.x}px);top:${p.y}px;--cc:${CITIES[Math.floor(i/5)].c}" aria-label="Stop ${i+1}">${ic(icon,st==="cur"?38:30)}</button>`}
+return m+`<div class="nbm" id="nbm">${nimbus("happy",64)}</div></div>`}
+function journey(){const i=S.jp,ty=ST[i%5],label=ty==="C"?"Open the chest 🎁":ty==="B"?"Face the client meeting":`Start stop ${i+1}`,Y=88,H=NST*Y+150,dx=[0,60,84,60,0,-60,-84,-60],pos=k=>({x:dx[k%8],y:H-(70+k*Y)});
+app.innerHTML=`<div class="top">${hud()}${hero()}<div class="chips">${T.map((x,k)=>`<button class="btn ${k===S.trk?"on":""}" data-k="${k}">${x[1]} ${x[0]}</button>`).join("")}</div></div>`+(pend()?'<button class="btn sky" id="ub">⬆️ Update ready: tap to restart</button>':"")+journeyMap()+`<div class="startbar"><button class="btn go" id="go">${label}</button></div>`;
+const map=$("map"),W=map.clientWidth||360;let d="";
+for(let k=0;k<NST-1;k++){const a=pos(k),b=pos(k+1),ax=W/2+a.x,bx=W/2+b.x,ym=(a.y+b.y)/2;d+=`<path class="${k<S.jp?"pd":"pn"}" d="M${ax} ${a.y} C${ax} ${ym} ${bx} ${ym} ${bx} ${b.y}"/>`}
+$("mp").innerHTML=d;
+const nb=$("nbm"),place=k=>{const p=pos(k);nb.style.left=`calc(50% + ${p.x}px)`;nb.style.top=(p.y-46)+"px"};
+if(S.moved&&S.jp>0){place(S.jp-1);requestAnimationFrame(()=>requestAnimationFrame(()=>{nb.style.transition="left 1.2s ease-in-out, top 1.2s ease-in-out";place(S.jp);sfx.flame()}));S.moved=0;save()}else place(S.jp);
+app.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{sfx.tap();buzz();S.trk=+b.dataset.k;save();journey()});
+app.querySelectorAll(".nd").forEach(b=>b.onclick=()=>{const k=+b.dataset.i;if(k===S.jp)startStop();else if(k<S.jp){toast("Replaying this stop for practice");sfx.tap();wipe(()=>play(pick(S.trk),{t:S.trk,mode:"day"}))}else{sfx.bad();toast("Finish the stops before this one first")}});
+$("go").onclick=startStop;if($("ub"))$("ub").onclick=()=>location.reload();
+const cur=app.querySelector(".nd.cur");if(cur&&cur.scrollIntoView)cur.scrollIntoView({block:"center"});
+if(S.tourDone){S.tourDone=0;save();setTimeout(()=>{confetti();toast("World tour complete! Round "+S.round+" begins")},400)}}
+function passport(){const cur=Math.floor(S.jp/5);return `<div class="card"><b>Passport</b> <span class="meta">Round ${S.round}${S.round>1?" · "+(S.round-1)+" tour"+(S.round>2?"s":"")+" completed":""}</span><div class="pass">${CITIES.map((c,k)=>`<div class="${k<cur?"got":""}">${k<=cur?c.e:"🔒"}<small>${c.n}</small></div>`).join("")}</div></div>`}
+// ---------- music: original generative score, mood and key follow the journey
+let mt=0,MOOD="home",mnext=0,mstep=0,MG=null;
+const ROOTS=[146.83,164.81,174.61,196,220,246.94,261.63,293.66],SC=[[0,2,4,7,9],[0,3,5,7,10],[0,2,4,7,9]];
+function mf(root,deg,oct){const sc=SC[S.trk]||SC[0],n=sc[((deg%5)+5)%5]+12*(Math.floor(deg/5)+(oct||0));return root*Math.pow(2,n/12)}
+function mctx(){const c=ctx();if(!MG){MG=c.createGain();MG.gain.value=.55;const lp=c.createBiquadFilter();lp.type="lowpass";lp.frequency.value=2800;const rv=c.createConvolver(),len=Math.floor(c.sampleRate*1.8),buf=c.createBuffer(2,len,c.sampleRate);for(let ch=0;ch<2;ch++){const d=buf.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.5)}rv.buffer=buf;const wet=c.createGain();wet.gain.value=.35;MG.connect(lp);lp.connect(c.destination);MG.connect(rv);rv.connect(wet);wet.connect(c.destination)}return c}
+function mnote(f,t,d,type,v){const c=ctx(),o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+Math.min(.05,d/3));g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(MG);o.start(t);o.stop(t+d+.05)}
+function mdrum(t,k){const c=ctx();if(k==="k"){const o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(45,t+.12);g.gain.setValueAtTime(.3,t);g.gain.exponentialRampToValueAtTime(.0001,t+.16);o.connect(g);g.connect(MG);o.start(t);o.stop(t+.2)}else{const len=Math.floor(c.sampleRate*.04),b=c.createBuffer(1,len,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);const s=c.createBufferSource(),g=c.createGain(),hp=c.createBiquadFilter();hp.type="highpass";hp.frequency.value=7000;s.buffer=b;g.gain.value=.1;s.connect(hp);hp.connect(g);g.connect(MG);s.start(t)}}
+function mtick(){if(!S.mus)return;try{const c=ctx(),quiz=MOOD==="quiz",bpm=quiz?84+Math.min((typeof SX!=="undefined"&&SX&&SX.combo)||0,8)*3:64,step=60/bpm/4,root=ROOTS[Math.min(7,Math.floor(S.jp/5))];
+while(mnext<c.currentTime+.3){const t=Math.max(mnext,c.currentTime+.02),s=mstep%16,prog=[0,3,4,2][Math.floor(mstep/16)%4];
+if(!quiz){if(s===0)[0,2,4].forEach((d,i)=>mnote(mf(root,prog+d),t,step*16,"sine",.07-i*.012));if(s===2||s===7||s===10||s===13)mnote(mf(root,prog+[4,5,7,6,8][(s>>1)%5],1),t,step*3,"triangle",.06)}
+else{if(s%4===0)mdrum(t,"k");if(s%2===1)mdrum(t,"h");if(s===0)mnote(mf(root,prog,-1),t,step*8,"sine",.11);if(s%2===0)mnote(mf(root,prog+[0,2,1,3,2,4,3,2][(s>>1)%8],1),t,step*1.6,"triangle",.055)}
+mnext+=step;mstep++}}catch(e){}}
+function music(mood){if(mood)MOOD=mood;clearInterval(mt);mt=0;if(!S.mus||!(window.AudioContext||window.webkitAudioContext))return;try{mctx();const c=ctx();if(c.state==="suspended")c.resume();mnext=c.currentTime+.1;mstep=0;mt=setInterval(mtick,100)}catch(e){}}
+document.addEventListener("visibilitychange",()=>{try{if(document.hidden){clearInterval(mt);mt=0;AC&&AC.suspend()}else if(S.mus){AC&&AC.resume();music()}}catch(e){}});
+async function syncQ(){try{const r=await fetch(QURL+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)return"HTTP "+r.status;const j=await r.json();if(!Array.isArray(j.questions))return"bad file";REM=j.questions;RET=new Set(j.retire||[]);MINL=j.minLevel||{};localStorage.setItem("cq",JSON.stringify(REM));localStorage.setItem("cr",JSON.stringify({retire:j.retire||[],minLevel:MINL}));S.qn=Date.now();save();return"ok"}catch(e){return"offline"}}
+show();remind();syncQ();try{localStorage.setItem("otaOk",String(APPV))}catch(e){}checkOTA();
+})();
 </script></body></html>
