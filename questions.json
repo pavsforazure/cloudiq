@@ -1,5 +1,5 @@
 {
- "version": 2,
+ "version": 3,
  "questions": [
   {
    "id": "v1",
@@ -1283,6 +1283,1031 @@
    "k": "s",
    "q": "How do you handle an RFP requirement you cannot meet today?",
    "a": "Be transparent: state the gap, offer a workaround or a dated roadmap, quantify the impact, and avoid false compliance claims."
+  },
+  {
+   "id": "a305_1",
+   "t": 0,
+   "lv": 5,
+   "k": "m",
+   "q": "Case: A bank has 40 subscriptions owned by different business units. Auditors need encryption in transit enforced everywhere, exceptions time boxed, and owners unable to remove the control. What do you recommend?",
+   "a": "Assign an Azure Policy initiative at a top level management group and manage exemptions centrally with expiry dates",
+   "ex": "AZ-305",
+   "dm": 0,
+   "y": "Policy at management group scope applies to every child subscription and owners cannot remove an assignment they do not control.",
+   "w": [
+    "Email each subscription owner the policy to assign themselves",
+    "Put a resource lock on every resource",
+    "Ask owners to write RBAC deny assignments"
+   ]
+  },
+  {
+   "id": "a305_2",
+   "t": 0,
+   "lv": 4,
+   "k": "m",
+   "q": "Case: A SaaS vendor wants customers to sign in with their own corporate identities and the vendor must store no passwords. Which approach fits?",
+   "a": "A multitenant Microsoft Entra app registration that accepts customer organisation identities",
+   "ex": "AZ-305",
+   "dm": 0,
+   "y": "Multitenant apps let other Entra tenants sign in without the vendor holding credentials.",
+   "w": [
+    "A local account for every customer user",
+    "Shared access signatures for sign in",
+    "One service principal secret shared with customers"
+   ]
+  },
+  {
+   "id": "a305_3",
+   "t": 0,
+   "lv": 5,
+   "k": "m",
+   "q": "Case: VMs and Functions must read secrets from Key Vault. Security forbids stored credentials and wants least privilege. Recommend.",
+   "a": "Managed identities with Azure RBAC assignments scoped to the vault or the secrets",
+   "ex": "AZ-305",
+   "dm": 0,
+   "y": "Managed identities remove stored credentials and RBAC scopes access tightly.",
+   "w": [
+    "A service principal secret kept in app settings",
+    "Storage account keys in environment variables",
+    "A long lived shared access policy"
+   ]
+  },
+  {
+   "id": "a305_4",
+   "t": 0,
+   "lv": 5,
+   "k": "s",
+   "q": "A regulated client needs security logs kept for 7 years at low cost, with fast queries for the last 90 days. Outline the design.",
+   "a": "Send logs to a Log Analytics workspace with 90 days of interactive retention, keep the remainder in long term retention or archive, or export to immutable storage, and route everything with diagnostic settings or data collection rules.",
+   "ex": "AZ-305",
+   "dm": 0
+  },
+  {
+   "id": "a305_5",
+   "t": 0,
+   "lv": 4,
+   "k": "m",
+   "q": "Which approach routes platform logs from many subscriptions into one central workspace and a SIEM?",
+   "a": "Diagnostic settings or data collection rules to a central Log Analytics workspace with Microsoft Sentinel",
+   "ex": "AZ-305",
+   "dm": 0,
+   "y": "Central workspaces plus Sentinel give one place to query and detect.",
+   "w": [
+    "Activity log alerts only",
+    "Network Watcher packet captures",
+    "Azure Advisor recommendations"
+   ]
+  },
+  {
+   "id": "a305_6",
+   "t": 0,
+   "lv": 3,
+   "k": "t",
+   "q": "True or false: Azure RBAC role assignments made at a management group are inherited by every subscription beneath it.",
+   "a": true,
+   "ex": "AZ-305",
+   "dm": 0,
+   "y": "Inheritance flows down the scope hierarchy."
+  },
+  {
+   "id": "a305_7",
+   "t": 0,
+   "lv": 4,
+   "k": "b",
+   "q": "Sort each requirement: Azure Policy, RBAC or Resource lock?",
+   "a": {
+    "Azure Policy": [
+     "Only allow approved VM sizes",
+     "Require a cost centre tag"
+    ],
+    "RBAC": [
+     "Let a team restart VMs only",
+     "Give auditors read access"
+    ],
+    "Resource lock": [
+     "Prevent deletion of a production database",
+     "Stop edits to a network hub"
+    ]
+   },
+   "ex": "AZ-305",
+   "dm": 0
+  },
+  {
+   "id": "a305_8",
+   "t": 0,
+   "lv": 4,
+   "k": "m",
+   "q": "Which feature grants an administrator temporary, approval based rights for a few hours?",
+   "a": "Privileged Identity Management with just in time activation",
+   "ex": "AZ-305",
+   "dm": 0,
+   "y": "PIM makes elevated access eligible, time bound and auditable.",
+   "w": [
+    "A permanent Owner assignment",
+    "A shared admin account",
+    "A resource lock"
+   ]
+  },
+  {
+   "id": "a305_9",
+   "t": 0,
+   "lv": 5,
+   "k": "m",
+   "q": "Case: A gaming platform stores player profiles as JSON and needs single digit millisecond reads, multi region writes and elastic scale. Which service?",
+   "a": "Azure Cosmos DB with multi region writes",
+   "ex": "AZ-305",
+   "dm": 1,
+   "y": "Cosmos DB is built for globally distributed, low latency document data.",
+   "w": [
+    "Azure SQL Database Hyperscale",
+    "Azure Database for MySQL flexible server",
+    "Azure Table storage"
+   ]
+  },
+  {
+   "id": "a305_10",
+   "t": 0,
+   "lv": 5,
+   "k": "m",
+   "q": "Case: An ERP needs SQL Server compatibility including SQL Agent and cross database queries, minimal code change and no VM management. Recommend.",
+   "a": "Azure SQL Managed Instance",
+   "ex": "AZ-305",
+   "dm": 1,
+   "y": "Managed Instance offers near full SQL Server compatibility as a PaaS.",
+   "w": [
+    "Azure SQL Database single database",
+    "SQL Server on a VM patched by hand",
+    "Azure Database for PostgreSQL"
+   ]
+  },
+  {
+   "id": "a305_11",
+   "t": 0,
+   "lv": 4,
+   "k": "m",
+   "q": "A 30 TB archive of compliance documents must be kept 10 years, immutable, at the lowest storage cost. Recommend.",
+   "a": "Blob storage archive tier with immutability policies",
+   "ex": "AZ-305",
+   "dm": 1,
+   "y": "Archive is cheapest for rarely read data and immutability supports compliance.",
+   "w": [
+    "Premium block blob",
+    "Azure Files premium",
+    "Managed disks"
+   ]
+  },
+  {
+   "id": "a305_12",
+   "t": 0,
+   "lv": 5,
+   "k": "m",
+   "q": "Case: Nightly loads from 12 on premises sources feed analytics with separated storage and compute. Which pairing?",
+   "a": "Data Factory pipelines landing data in Data Lake Storage Gen2, analysed in Microsoft Fabric or Synapse",
+   "ex": "AZ-305",
+   "dm": 1,
+   "y": "This is the standard ingest, store and analyse pattern.",
+   "w": [
+    "Logic Apps writing to Table storage",
+    "Event Grid into Azure Cache for Redis",
+    "Azure Files over SMB"
+   ]
+  },
+  {
+   "id": "a305_13",
+   "t": 0,
+   "lv": 4,
+   "k": "x",
+   "q": "Match the data need to the Azure service.",
+   "a": [
+    [
+     "Hierarchical namespace for analytics",
+     "Data Lake Storage Gen2"
+    ],
+    [
+     "SMB file shares for lift and shift",
+     "Azure Files"
+    ],
+    [
+     "Low latency NoSQL at global scale",
+     "Cosmos DB"
+    ],
+    [
+     "Managed relational with PaaS patching",
+     "Azure SQL Database"
+    ]
+   ],
+   "ex": "AZ-305",
+   "dm": 1
+  },
+  {
+   "id": "a305_14",
+   "t": 0,
+   "lv": 5,
+   "k": "m",
+   "q": "Case: An Azure SQL Database must survive a regional outage with an RPO of seconds and keep the same connection endpoint. Recommend.",
+   "a": "An auto failover group with a secondary in another region",
+   "ex": "AZ-305",
+   "dm": 1,
+   "y": "Failover groups give a stable listener and cross region replication.",
+   "w": [
+    "Long term retention backups only",
+    "Zone redundancy alone",
+    "Nightly bacpac exports"
+   ]
+  },
+  {
+   "id": "a305_15",
+   "t": 0,
+   "lv": 5,
+   "k": "m",
+   "q": "Case: An order system needs an RTO of 15 minutes and an RPO of 5 minutes across regions for a 3 tier VM application. Which design fits best?",
+   "a": "Azure Site Recovery with recovery plans, plus zone redundancy in the primary region",
+   "ex": "AZ-305",
+   "dm": 2,
+   "y": "Site Recovery replicates continuously and orchestrates failover.",
+   "w": [
+    "Daily Azure Backup snapshots only",
+    "An availability set in one datacentre",
+    "Copying VHDs by hand each month"
+   ]
+  },
+  {
+   "id": "a305_16",
+   "t": 0,
+   "lv": 4,
+   "k": "m",
+   "q": "How do you protect Azure Files from accidental deletion and ransomware with quick restore?",
+   "a": "Azure Backup with share snapshots and soft delete enabled",
+   "ex": "AZ-305",
+   "dm": 2,
+   "y": "Snapshots and soft delete give point in time recovery.",
+   "w": [
+    "Zone redundant storage only",
+    "A resource group lock",
+    "Rotating account keys"
+   ]
+  },
+  {
+   "id": "a305_17",
+   "t": 0,
+   "lv": 4,
+   "k": "t",
+   "q": "True or false: Zone redundant storage keeps your data available if an entire Azure region fails.",
+   "a": false,
+   "ex": "AZ-305",
+   "dm": 2,
+   "y": "ZRS spans zones in one region. Use GRS or GZRS for regional loss."
+  },
+  {
+   "id": "a305_18",
+   "t": 0,
+   "lv": 5,
+   "k": "m",
+   "q": "Case: A scale set app must keep serving if one datacentre fails, using the construct with the highest VM SLA. Choose.",
+   "a": "Deploy instances across availability zones",
+   "ex": "AZ-305",
+   "dm": 2,
+   "y": "Zones offer the highest SLA for VMs spread across them.",
+   "w": [
+    "A single VM with premium SSD",
+    "An availability set only",
+    "Two VMs on the same host"
+   ]
+  },
+  {
+   "id": "a305_19",
+   "t": 0,
+   "lv": 4,
+   "k": "o",
+   "q": "Put a regional disaster recovery drill in order.",
+   "a": [
+    "Define recovery objectives and the recovery plan",
+    "Replicate workloads to the secondary region",
+    "Run a test failover in an isolated network",
+    "Review results and fix gaps",
+    "Document and schedule the next drill"
+   ],
+   "ex": "AZ-305",
+   "dm": 2
+  },
+  {
+   "id": "a305_20",
+   "t": 0,
+   "lv": 5,
+   "k": "s",
+   "q": "A client says geo redundancy is their backup. Answer in two or three lines.",
+   "a": "Geo replication copies changes, including deletions and corruption, to the secondary. Backups let you restore to a clean point in time. You need both: replication for availability and backup for recoverability.",
+   "ex": "AZ-305",
+   "dm": 2
+  },
+  {
+   "id": "a305_21",
+   "t": 0,
+   "lv": 5,
+   "k": "m",
+   "q": "Case: A containerised batch job runs a few times a day for up to 40 minutes, with no cluster to manage and pay only while it runs.",
+   "a": "Azure Container Apps jobs",
+   "ex": "AZ-305",
+   "dm": 3,
+   "y": "Jobs run to completion on demand without a cluster to operate.",
+   "w": [
+    "A dedicated AKS cluster running all day",
+    "A scale set that never scales in",
+    "Azure Functions on a consumption plan"
+   ]
+  },
+  {
+   "id": "a305_22",
+   "t": 0,
+   "lv": 5,
+   "k": "m",
+   "q": "Case: A client wants a microservices platform with full Kubernetes API access, custom operators and node level control.",
+   "a": "Azure Kubernetes Service",
+   "ex": "AZ-305",
+   "dm": 3,
+   "y": "AKS exposes the Kubernetes control surface and node pools.",
+   "w": [
+    "Azure Container Apps",
+    "Azure Functions",
+    "App Service on Linux"
+   ]
+  },
+  {
+   "id": "a305_23",
+   "t": 0,
+   "lv": 4,
+   "k": "m",
+   "q": "Case: Thousands of devices send events that several independent services must each process. Which design fits?",
+   "a": "Event Hubs with a separate consumer group per service",
+   "ex": "AZ-305",
+   "dm": 3,
+   "y": "Consumer groups let each service read the stream independently.",
+   "w": [
+    "One Storage queue read by every service",
+    "Every device calling every service over HTTP",
+    "Polling an Azure Files share"
+   ]
+  },
+  {
+   "id": "a305_24",
+   "t": 0,
+   "lv": 5,
+   "k": "m",
+   "q": "Case: A bank exposes APIs to partners with throttling, OAuth validation and a developer portal. Recommend.",
+   "a": "Azure API Management",
+   "ex": "AZ-305",
+   "dm": 3,
+   "y": "API Management provides policies, throttling and a developer portal.",
+   "w": [
+    "Azure Front Door",
+    "Application Gateway alone",
+    "Azure Traffic Manager"
+   ]
+  },
+  {
+   "id": "a305_25",
+   "t": 0,
+   "lv": 5,
+   "k": "m",
+   "q": "Case: A client is moving 600 VMs and wants dependency mapping, right sizing and cost estimates first. Which tool starts the work?",
+   "a": "Azure Migrate discovery and assessment",
+   "ex": "AZ-305",
+   "dm": 3,
+   "y": "Assessment comes before replication and cutover.",
+   "w": [
+    "Site Recovery failback",
+    "Azure Advisor",
+    "Azure Policy"
+   ]
+  },
+  {
+   "id": "a305_26",
+   "t": 0,
+   "lv": 5,
+   "k": "m",
+   "q": "Case: A hub and spoke network must inspect spoke to spoke and internet traffic with central policy and threat intelligence.",
+   "a": "Azure Firewall in the hub with user defined routes from the spokes",
+   "ex": "AZ-305",
+   "dm": 3,
+   "y": "Central inspection needs routing through a hub firewall.",
+   "w": [
+    "NSGs on every NIC only",
+    "Service endpoints on each subnet",
+    "A public IP on each VM"
+   ]
+  },
+  {
+   "id": "a305_27",
+   "t": 0,
+   "lv": 4,
+   "k": "m",
+   "q": "Case: A legacy non HTTP service must be steered between two regions using DNS level routing. Which service?",
+   "a": "Azure Traffic Manager",
+   "ex": "AZ-305",
+   "dm": 3,
+   "y": "Traffic Manager routes at the DNS level for any protocol.",
+   "w": [
+    "Azure Front Door",
+    "Application Gateway",
+    "Azure Bastion"
+   ]
+  },
+  {
+   "id": "a305_28",
+   "t": 0,
+   "lv": 5,
+   "k": "d",
+   "q": "Tap the component that gives the app subnet private access to Azure SQL without crossing the internet.",
+   "a": "🔒 Private endpoint",
+   "ex": "AZ-305",
+   "dm": 3,
+   "y": "A private endpoint places the service on a private IP in your network.",
+   "x": [
+    [
+     "🖥️ App subnet"
+    ],
+    [
+     "🔒 Private endpoint"
+    ],
+    [
+     "🗄️ Azure SQL Database"
+    ],
+    [
+     "🌐 Public internet"
+    ]
+   ]
+  },
+  {
+   "id": "a104_1",
+   "t": 0,
+   "lv": 3,
+   "k": "m",
+   "q": "A team must restart VMs in one resource group but not delete them. What is the best approach?",
+   "a": "A custom role with restart permissions scoped to the resource group",
+   "ex": "AZ-104",
+   "dm": 0,
+   "y": "Custom roles give exactly the permissions needed at the right scope.",
+   "w": [
+    "Owner at the subscription",
+    "Reader at the resource group",
+    "Contributor at the management group"
+   ]
+  },
+  {
+   "id": "a104_2",
+   "t": 0,
+   "lv": 3,
+   "k": "m",
+   "q": "Which lock type lets you read and modify a resource but blocks deletion?",
+   "a": "CanNotDelete",
+   "ex": "AZ-104",
+   "dm": 0,
+   "y": "CanNotDelete blocks deletes while allowing changes.",
+   "w": [
+    "ReadOnly",
+    "Deny",
+    "Audit"
+   ]
+  },
+  {
+   "id": "a104_3",
+   "t": 0,
+   "lv": 3,
+   "k": "t",
+   "q": "True or false: Azure Policy can flag existing resources as non compliant.",
+   "a": true,
+   "ex": "AZ-104",
+   "dm": 0,
+   "y": "Policy evaluates existing resources as well as new ones."
+  },
+  {
+   "id": "a104_4",
+   "t": 0,
+   "lv": 4,
+   "k": "m",
+   "q": "A partner needs read access to one container for 24 hours without sharing account keys. Best option?",
+   "a": "A user delegation SAS with a short expiry",
+   "ex": "AZ-104",
+   "dm": 1,
+   "y": "User delegation SAS is signed with Entra credentials and is time bound.",
+   "w": [
+    "Share the storage account key",
+    "Make the container public",
+    "Make the partner a Storage Account Owner"
+   ]
+  },
+  {
+   "id": "a104_5",
+   "t": 0,
+   "lv": 4,
+   "k": "m",
+   "q": "A storage firewall allows selected networks only, and a VM cannot reach the account. What keeps the account closed to the internet?",
+   "a": "Add the subnet through a service endpoint or use a private endpoint",
+   "ex": "AZ-104",
+   "dm": 1,
+   "y": "Both give network based access while the account stays locked down.",
+   "w": [
+    "Disable the firewall",
+    "Allow all networks",
+    "Lock the VM's NIC"
+   ]
+  },
+  {
+   "id": "a104_6",
+   "t": 0,
+   "lv": 3,
+   "k": "m",
+   "q": "Blobs older than 30 days must move to Cool and be deleted after 365 days automatically. What do you use?",
+   "a": "Blob lifecycle management policy",
+   "ex": "AZ-104",
+   "dm": 1,
+   "y": "Lifecycle rules move and delete blobs by age.",
+   "w": [
+    "Soft delete",
+    "Versioning",
+    "Object replication"
+   ]
+  },
+  {
+   "id": "a104_7",
+   "t": 0,
+   "lv": 4,
+   "k": "m",
+   "q": "You need to validate a web app release in staging and then swap with no downtime. Which App Service feature?",
+   "a": "Deployment slots",
+   "ex": "AZ-104",
+   "dm": 2,
+   "y": "Slots allow warm up and a swap.",
+   "w": [
+    "Backup and restore",
+    "Scale out only",
+    "Custom domains"
+   ]
+  },
+  {
+   "id": "a104_8",
+   "t": 0,
+   "lv": 4,
+   "k": "m",
+   "q": "Which VM deployment option protects against a single datacentre failure within a region?",
+   "a": "Availability zones",
+   "ex": "AZ-104",
+   "dm": 2,
+   "y": "Zones are physically separate datacentres.",
+   "w": [
+    "Availability set",
+    "Proximity placement group",
+    "Dedicated host"
+   ]
+  },
+  {
+   "id": "a104_9",
+   "t": 0,
+   "lv": 5,
+   "k": "m",
+   "q": "Case: A scale set must add instances when average CPU exceeds 70 percent for 10 minutes and remove them below 30 percent. Which feature?",
+   "a": "Autoscale rules on the scale set",
+   "ex": "AZ-104",
+   "dm": 2,
+   "y": "Autoscale rules react to metrics.",
+   "w": [
+    "An Azure Advisor recommendation",
+    "A resource lock",
+    "Update domains"
+   ]
+  },
+  {
+   "id": "a104_10",
+   "t": 0,
+   "lv": 4,
+   "k": "m",
+   "q": "Two virtual networks in different regions must talk privately with low latency. Which feature?",
+   "a": "Global virtual network peering",
+   "ex": "AZ-104",
+   "dm": 3,
+   "y": "Peering uses the Microsoft backbone.",
+   "w": [
+    "A VPN over the internet only",
+    "A public IP with an NSG",
+    "Azure Bastion"
+   ]
+  },
+  {
+   "id": "a104_11",
+   "t": 0,
+   "lv": 4,
+   "k": "m",
+   "q": "RDP to a VM fails even though a rule exists. Which view shows the combined effective NSG rules?",
+   "a": "Effective security rules on the NIC or in Network Watcher",
+   "ex": "AZ-104",
+   "dm": 3,
+   "y": "Effective rules merge subnet and NIC NSGs.",
+   "w": [
+    "Azure Advisor",
+    "Cost Management",
+    "The activity log only"
+   ]
+  },
+  {
+   "id": "a104_12",
+   "t": 0,
+   "lv": 3,
+   "k": "m",
+   "q": "Which load balancer type distributes traffic between VMs inside a virtual network only?",
+   "a": "Internal load balancer",
+   "ex": "AZ-104",
+   "dm": 3,
+   "y": "Internal load balancers use private frontend IPs.",
+   "w": [
+    "Public load balancer",
+    "Traffic Manager",
+    "Front Door"
+   ]
+  },
+  {
+   "id": "a104_13",
+   "t": 0,
+   "lv": 4,
+   "k": "m",
+   "q": "You need an alert when VM CPU passes a threshold, with SMS and email to the on call team. Which components?",
+   "a": "A metric alert rule with an action group",
+   "ex": "AZ-104",
+   "dm": 4,
+   "y": "Alert rules detect, action groups notify.",
+   "w": [
+    "Activity log retention",
+    "A policy exemption",
+    "Diagnostic settings to storage only"
+   ]
+  },
+  {
+   "id": "a104_14",
+   "t": 0,
+   "lv": 4,
+   "k": "m",
+   "q": "Which feature keeps backup data recoverable for a period after you delete a backup item?",
+   "a": "Soft delete for the vault",
+   "ex": "AZ-104",
+   "dm": 4,
+   "y": "Soft delete protects against accidental or malicious deletion.",
+   "w": [
+    "Cross region restore",
+    "Resource locks",
+    "Availability sets"
+   ]
+  },
+  {
+   "id": "a104_15",
+   "t": 0,
+   "lv": 4,
+   "k": "x",
+   "q": "Match the monitoring need to the tool.",
+   "a": [
+    [
+     "Alert on a metric",
+     "Alert rule"
+    ],
+    [
+     "Notify people or run automation",
+     "Action group"
+    ],
+    [
+     "Query logs with KQL",
+     "Log Analytics"
+    ],
+    [
+     "Trace connectivity between VMs",
+     "Network Watcher"
+    ]
+   ],
+   "ex": "AZ-104",
+   "dm": 4
+  },
+  {
+   "id": "a900_1",
+   "t": 0,
+   "lv": 1,
+   "k": "m",
+   "q": "Which cloud model charges you only for what you consume, with no upfront hardware purchase?",
+   "a": "Consumption based model",
+   "ex": "AZ-900",
+   "dm": 0,
+   "y": "You pay as you use, which is operational expenditure.",
+   "w": [
+    "Capital expenditure model",
+    "Private cloud only",
+    "Perpetual licence"
+   ]
+  },
+  {
+   "id": "a900_2",
+   "t": 0,
+   "lv": 1,
+   "k": "m",
+   "q": "Which service model gives you the most control of the operating system?",
+   "a": "IaaS",
+   "ex": "AZ-900",
+   "dm": 0,
+   "y": "With IaaS you manage the OS and above.",
+   "w": [
+    "PaaS",
+    "SaaS",
+    "Serverless"
+   ]
+  },
+  {
+   "id": "a900_3",
+   "t": 0,
+   "lv": 1,
+   "k": "t",
+   "q": "True or false: In public cloud the customer is always responsible for the physical datacentre.",
+   "a": false,
+   "ex": "AZ-900",
+   "dm": 0,
+   "y": "The provider owns physical security. Responsibility is shared above that."
+  },
+  {
+   "id": "a900_4",
+   "t": 0,
+   "lv": 2,
+   "k": "m",
+   "q": "What is an Azure region pair?",
+   "a": "Two regions in the same geography paired for disaster recovery and staged updates",
+   "ex": "AZ-900",
+   "dm": 1,
+   "y": "Pairs support resilience and sequenced maintenance.",
+   "w": [
+    "Two zones in one datacentre",
+    "A virtual network peering",
+    "Two subscriptions"
+   ]
+  },
+  {
+   "id": "a900_5",
+   "t": 0,
+   "lv": 2,
+   "k": "m",
+   "q": "Which service gives a private, dedicated connection from on premises to Azure that avoids the public internet?",
+   "a": "ExpressRoute",
+   "ex": "AZ-900",
+   "dm": 1,
+   "y": "ExpressRoute uses a private connectivity provider circuit.",
+   "w": [
+    "VPN Gateway over the internet",
+    "Azure Bastion",
+    "Traffic Manager"
+   ]
+  },
+  {
+   "id": "a900_6",
+   "t": 0,
+   "lv": 2,
+   "k": "m",
+   "q": "Which tool creates and enforces rules such as allowed regions across subscriptions?",
+   "a": "Azure Policy",
+   "ex": "AZ-900",
+   "dm": 2,
+   "y": "Policy enforces and audits organisational standards.",
+   "w": [
+    "Azure Monitor",
+    "Azure Advisor",
+    "Microsoft Defender for Cloud"
+   ]
+  },
+  {
+   "id": "a900_7",
+   "t": 0,
+   "lv": 2,
+   "k": "m",
+   "q": "Which tool estimates the cost of workloads before you deploy them?",
+   "a": "Pricing calculator",
+   "ex": "AZ-900",
+   "dm": 2,
+   "y": "It estimates planned usage cost.",
+   "w": [
+    "Service Health",
+    "Azure Monitor",
+    "A resource lock"
+   ]
+  },
+  {
+   "id": "a900_8",
+   "t": 0,
+   "lv": 2,
+   "k": "m",
+   "q": "Which Microsoft Entra feature adds a second verification step at sign in?",
+   "a": "Multifactor authentication",
+   "ex": "AZ-900",
+   "dm": 2,
+   "y": "MFA greatly reduces account takeover.",
+   "w": [
+    "Resource tags",
+    "Availability zones",
+    "Management groups"
+   ]
+  },
+  {
+   "id": "a103_1",
+   "t": 1,
+   "lv": 4,
+   "k": "m",
+   "q": "Case: A team must choose between a large model and a small model for high volume classification with strict latency and cost targets. What is the best first step?",
+   "a": "Benchmark both on representative data against quality, latency and cost targets",
+   "ex": "AI-103",
+   "dm": 0,
+   "y": "Choose models with evidence, not assumption.",
+   "w": [
+    "Always pick the largest model",
+    "Pick the smallest without testing",
+    "Fine tune before any evaluation"
+   ]
+  },
+  {
+   "id": "a103_2",
+   "t": 1,
+   "lv": 5,
+   "k": "m",
+   "q": "Case: An agent app must call Azure services with no secrets in code and must not be reachable from the public internet. Which combination?",
+   "a": "Managed identity with Azure RBAC plus private endpoints",
+   "ex": "AI-103",
+   "dm": 0,
+   "y": "Keyless access and private networking meet both requirements.",
+   "w": [
+    "API keys in app settings and a public endpoint",
+    "Shared access signatures inside prompts",
+    "A service principal secret in source control"
+   ]
+  },
+  {
+   "id": "a103_3",
+   "t": 1,
+   "lv": 4,
+   "k": "m",
+   "q": "Which signals should you monitor to spot falling answer quality in a deployed RAG app?",
+   "a": "Groundedness and relevance evaluations plus search index health",
+   "ex": "AI-103",
+   "dm": 0,
+   "y": "Quality depends on retrieval and grounding, not just infrastructure.",
+   "w": [
+    "Only CPU usage",
+    "Only storage capacity",
+    "Only network egress"
+   ]
+  },
+  {
+   "id": "a103_4",
+   "t": 1,
+   "lv": 5,
+   "k": "m",
+   "q": "Case: Token usage spikes cause throttling at peak hours. Which action best manages quota and cost?",
+   "a": "Set rate limits and quotas, add caching and prompt trimming, and consider provisioned throughput for steady load",
+   "ex": "AI-103",
+   "dm": 0,
+   "y": "Control demand first, then buy capacity where load is predictable.",
+   "w": [
+    "Turn off monitoring",
+    "Raise the temperature",
+    "Remove content filters"
+   ]
+  },
+  {
+   "id": "a103_5",
+   "t": 1,
+   "lv": 4,
+   "k": "m",
+   "q": "Case: A support agent must answer from policy documents and cite sources. Which pattern fits?",
+   "a": "Retrieval augmented generation over an index with hybrid search and citations",
+   "ex": "AI-103",
+   "dm": 1,
+   "y": "Grounding gives accurate, citable answers.",
+   "w": [
+    "Fine tune on yesterday's tickets every night",
+    "Only raise max tokens",
+    "A larger context window with no retrieval"
+   ]
+  },
+  {
+   "id": "a103_6",
+   "t": 1,
+   "lv": 5,
+   "k": "m",
+   "q": "Case: An agent may issue customer refunds. Which safeguard is most appropriate?",
+   "a": "Least privilege tools with human approval above a set threshold",
+   "ex": "AI-103",
+   "dm": 1,
+   "y": "Constrain tools and keep people in the loop for risk.",
+   "w": [
+    "Allow every tool to speed up resolution",
+    "Hide tool errors from the model",
+    "Make the system prompt longer"
+   ]
+  },
+  {
+   "id": "a103_7",
+   "t": 1,
+   "lv": 4,
+   "k": "o",
+   "q": "Put the steps of building a grounded agent in order.",
+   "a": [
+    "Define the agent's role, goals and tool schemas",
+    "Connect knowledge and retrieval sources",
+    "Add function calling and conversation memory",
+    "Evaluate behaviour and run error analysis",
+    "Add monitoring and approval controls"
+   ],
+   "ex": "AI-103",
+   "dm": 1
+  },
+  {
+   "id": "a103_8",
+   "t": 1,
+   "lv": 4,
+   "k": "x",
+   "q": "Match the concept to its purpose.",
+   "a": [
+    [
+     "Evaluators",
+     "Score quality and safety of outputs"
+    ],
+    [
+     "Tool schema",
+     "Tells an agent how to call a function"
+    ],
+    [
+     "Guardrails",
+     "Constrain or filter unsafe behaviour"
+    ],
+    [
+     "Tracing",
+     "Observe each step of an agent run"
+    ]
+   ],
+   "ex": "AI-103",
+   "dm": 1
+  },
+  {
+   "id": "a103_9",
+   "t": 1,
+   "lv": 4,
+   "k": "m",
+   "q": "Which risk is specific to apps that read text embedded in images?",
+   "a": "Indirect prompt injection through text inside the image",
+   "ex": "AI-103",
+   "dm": 2,
+   "y": "Instructions hidden in images can steer a model.",
+   "w": [
+    "Disk fragmentation",
+    "DNS cache poisoning",
+    "GPU driver memory leaks"
+   ]
+  },
+  {
+   "id": "a103_10",
+   "t": 1,
+   "lv": 4,
+   "k": "m",
+   "q": "Case: You must extract entities and produce structured JSON summaries from support emails. Which approach?",
+   "a": "Prompt a model to return a defined JSON schema and validate the output",
+   "ex": "AI-103",
+   "dm": 3,
+   "y": "Structured outputs plus validation make results dependable.",
+   "w": [
+    "Free text summaries parsed with regular expressions",
+    "An image generation model",
+    "Speech to text only"
+   ]
+  },
+  {
+   "id": "a103_11",
+   "t": 1,
+   "lv": 5,
+   "k": "m",
+   "q": "Case: Scanned contracts mix tables, handwriting and images and must feed a RAG index. Which approach fits?",
+   "a": "Use document analysis or Content Understanding with OCR and layout, output structured or markdown, then index",
+   "ex": "AI-103",
+   "dm": 4,
+   "y": "Clean structured extraction makes retrieval accurate.",
+   "w": [
+    "Index the raw image bytes",
+    "Retype everything by hand",
+    "Skip OCR and rely on the model's memory"
+   ]
+  },
+  {
+   "id": "a103_12",
+   "t": 1,
+   "lv": 4,
+   "k": "m",
+   "q": "Which retrieval approach combines keyword precision with semantic similarity for grounding?",
+   "a": "Hybrid search with semantic ranking",
+   "ex": "AI-103",
+   "dm": 4,
+   "y": "Hybrid retrieval covers exact terms and meaning.",
+   "w": [
+    "Keyword only with no ranking",
+    "Random sampling",
+    "Exact match on file names"
+   ]
   }
  ],
  "retire": [],
