@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "questions": [
   {
    "id": "v1",
@@ -30,7 +30,7 @@
   },
   {
    "id": "v3",
-   "t": 2,
+   "t": 3,
    "lv": 2,
    "k": "o",
    "q": "Put the presales cycle in order.",
@@ -266,7 +266,7 @@
   },
   {
    "id": "r5",
-   "t": 2,
+   "t": 3,
    "lv": 3,
    "k": "s",
    "q": "What is the difference between a POC and a pilot?",
@@ -274,7 +274,7 @@
   },
   {
    "id": "r6",
-   "t": 2,
+   "t": 3,
    "lv": 2,
    "k": "f",
    "q": "A request for information is abbreviated ____.",
@@ -572,7 +572,7 @@
   },
   {
    "id": "h21",
-   "t": 2,
+   "t": 3,
    "lv": 4,
    "k": "m",
    "q": "Case: The CTO loves the demo but procurement stalls. What is the most likely gap?",
@@ -585,7 +585,7 @@
   },
   {
    "id": "h22",
-   "t": 2,
+   "t": 3,
    "lv": 5,
    "k": "m",
    "q": "Case: A competitor undercuts you by 20 percent. Strongest response?",
@@ -598,7 +598,7 @@
   },
   {
    "id": "h23",
-   "t": 2,
+   "t": 3,
    "lv": 4,
    "k": "t",
    "q": "True or false: Showing only the best case ROI makes a proposal more credible.",
@@ -607,7 +607,7 @@
   },
   {
    "id": "h24",
-   "t": 2,
+   "t": 3,
    "lv": 5,
    "k": "t",
    "q": "True or false: A fixed price bid with vague assumptions shifts risk to the vendor.",
@@ -616,7 +616,7 @@
   },
   {
    "id": "h25",
-   "t": 2,
+   "t": 3,
    "lv": 4,
    "k": "f",
    "q": "The person who can approve the budget is the ____ buyer.",
@@ -627,7 +627,7 @@
   },
   {
    "id": "h26",
-   "t": 2,
+   "t": 3,
    "lv": 4,
    "k": "o",
    "q": "Put the response to a large RFP in order.",
@@ -641,7 +641,7 @@
   },
   {
    "id": "h27",
-   "t": 2,
+   "t": 3,
    "lv": 4,
    "k": "x",
    "q": "Match the document to its purpose.",
@@ -666,7 +666,7 @@
   },
   {
    "id": "h28",
-   "t": 2,
+   "t": 3,
    "lv": 5,
    "k": "b",
    "q": "Who owns it in a cloud migration: Vendor, Client or Shared?",
@@ -687,7 +687,7 @@
   },
   {
    "id": "h29",
-   "t": 2,
+   "t": 3,
    "lv": 5,
    "k": "d",
    "q": "Tap the weakest link in this proposal flow.",
@@ -710,11 +710,579 @@
   },
   {
    "id": "h30",
-   "t": 2,
+   "t": 3,
    "lv": 5,
    "k": "s",
    "q": "A client wants a fixed price for an unclear scope. How do you respond?",
    "a": "Propose phases: a paid discovery to define scope, then a fixed price per phase, with written assumptions, change control and clear client responsibilities."
+  },
+  {
+   "id": "s1",
+   "t": 2,
+   "lv": 1,
+   "k": "m",
+   "q": "What does an architecture diagram mainly help you do?",
+   "a": "Communicate structure and decisions to stakeholders",
+   "y": "Diagrams make structure and trade offs visible to everyone.",
+   "w": [
+    "Replace the need for testing",
+    "Calculate the cloud bill"
+   ]
+  },
+  {
+   "id": "s2",
+   "t": 2,
+   "lv": 1,
+   "k": "t",
+   "q": "True or false: Non functional requirements describe qualities such as performance and security.",
+   "a": true,
+   "y": "They describe how well the system must work."
+  },
+  {
+   "id": "s3",
+   "t": 2,
+   "lv": 2,
+   "k": "f",
+   "q": "Splitting a system into parts that each do one job follows separation of ____.",
+   "a": [
+    "concerns"
+   ],
+   "y": "Separation of concerns keeps parts independent."
+  },
+  {
+   "id": "s4",
+   "t": 2,
+   "lv": 2,
+   "k": "m",
+   "q": "Which pattern puts one stable front door in front of many back end services?",
+   "a": "API gateway",
+   "y": "It centralises routing, authentication and limits.",
+   "w": [
+    "Shared database",
+    "Nightly batch job"
+   ]
+  },
+  {
+   "id": "s5",
+   "t": 2,
+   "lv": 2,
+   "k": "o",
+   "q": "Put a basic architecture design process in order.",
+   "a": [
+    "Gather requirements and constraints",
+    "Identify key quality attributes",
+    "Propose candidate designs",
+    "Evaluate the trade offs",
+    "Document the decision"
+   ]
+  },
+  {
+   "id": "s6",
+   "t": 2,
+   "lv": 3,
+   "k": "x",
+   "q": "Match the quality attribute to a tactic.",
+   "a": [
+    [
+     "Availability",
+     "Redundancy and failover"
+    ],
+    [
+     "Performance",
+     "Caching"
+    ],
+    [
+     "Security",
+     "Least privilege"
+    ],
+    [
+     "Maintainability",
+     "Modular design"
+    ]
+   ]
+  },
+  {
+   "id": "s7",
+   "t": 2,
+   "lv": 3,
+   "k": "b",
+   "q": "Synchronous or asynchronous communication?",
+   "a": {
+    "Synchronous": [
+     "REST call that waits for a reply",
+     "gRPC request with an immediate response"
+    ],
+    "Asynchronous": [
+     "Message placed on a queue",
+     "Event published to a topic"
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "t": 2,
+   "lv": 3,
+   "k": "m",
+   "q": "One feature changes weekly and must ship without redeploying everything. Which style helps most?",
+   "a": "Independent modules or services with clear APIs",
+   "y": "Clear boundaries let one part change on its own.",
+   "w": [
+    "One shared codebase with no boundaries",
+    "Direct database access across teams"
+   ]
+  },
+  {
+   "id": "s9",
+   "t": 2,
+   "lv": 3,
+   "k": "t",
+   "q": "True or false: A cache always improves correctness.",
+   "a": false,
+   "y": "Caches improve speed but can serve stale data."
+  },
+  {
+   "id": "s10",
+   "t": 2,
+   "lv": 3,
+   "k": "d",
+   "q": "Tap the component that decouples the order service from the email service.",
+   "a": "📬 Message queue",
+   "y": "A queue lets the two services work independently.",
+   "x": [
+    [
+     "🛒 Order service"
+    ],
+    [
+     "📬 Message queue"
+    ],
+    [
+     "✉️ Email service"
+    ]
+   ]
+  },
+  {
+   "id": "s11",
+   "t": 2,
+   "lv": 4,
+   "k": "m",
+   "q": "Case: Two regions must stay in sync but the network may split. What do you trade off?",
+   "a": "Consistency versus availability",
+   "y": "During a partition you cannot have both.",
+   "w": [
+    "Encryption versus compression",
+    "Testing versus deployment"
+   ]
+  },
+  {
+   "id": "s12",
+   "t": 2,
+   "lv": 4,
+   "k": "m",
+   "q": "Case: A monolith slows every release. What comes before splitting it?",
+   "a": "Find clear domain boundaries and seams",
+   "y": "Good seams make a split safe.",
+   "w": [
+    "Rewrite everything in a new language",
+    "Add more servers"
+   ]
+  },
+  {
+   "id": "s13",
+   "t": 2,
+   "lv": 4,
+   "k": "s",
+   "q": "Explain the difference between availability and resilience in one or two lines.",
+   "a": "Availability is the share of time a system works. Resilience is its ability to absorb failures and recover quickly."
+  },
+  {
+   "id": "s14",
+   "t": 2,
+   "lv": 4,
+   "k": "o",
+   "q": "Put a safe approach to retiring a legacy system in order.",
+   "a": [
+    "Map dependencies and data",
+    "Build the new capability alongside",
+    "Migrate in slices behind a facade",
+    "Run both and compare results",
+    "Switch off the old system"
+   ]
+  },
+  {
+   "id": "s15",
+   "t": 2,
+   "lv": 4,
+   "k": "x",
+   "q": "Match the integration pattern to its use.",
+   "a": [
+    [
+     "Request reply",
+     "Immediate answer needed"
+    ],
+    [
+     "Publish subscribe",
+     "Many consumers react to events"
+    ],
+    [
+     "Batch file transfer",
+     "Large nightly loads"
+    ],
+    [
+     "Saga",
+     "Long running transaction across services"
+    ]
+   ]
+  },
+  {
+   "id": "s16",
+   "t": 2,
+   "lv": 5,
+   "k": "b",
+   "q": "Which concern does each design choice mainly address?",
+   "a": {
+    "Scalability": [
+     "Sharding the database",
+     "Horizontal autoscaling"
+    ],
+    "Security": [
+     "Zero trust network access",
+     "Secrets kept in a vault"
+    ],
+    "Resilience": [
+     "Circuit breaker",
+     "Retry with backoff"
+    ]
+   }
+  },
+  {
+   "id": "s17",
+   "t": 2,
+   "lv": 5,
+   "k": "m",
+   "q": "Case: A CFO wants 40 percent lower run cost without hurting reliability. What do you examine first?",
+   "a": "Right sizing, autoscaling and reserved commitments",
+   "y": "These cut waste without removing safeguards.",
+   "w": [
+    "Remove redundancy everywhere",
+    "Move all data to the cheapest region blindly"
+   ]
+  },
+  {
+   "id": "s18",
+   "t": 2,
+   "lv": 5,
+   "k": "m",
+   "q": "Case: Regulators require customer data to stay in one country. What shapes the design most?",
+   "a": "Data residency boundaries for storage, backups and processing",
+   "y": "Every copy of the data must stay inside the boundary.",
+   "w": [
+    "The colour of the user interface",
+    "The choice of programming language"
+   ]
+  },
+  {
+   "id": "s19",
+   "t": 2,
+   "lv": 5,
+   "k": "d",
+   "q": "Tap the component most likely to bottleneck when traffic grows 10 times.",
+   "a": "🗄️ Single primary database",
+   "y": "Stateless tiers scale out easily, a single database does not.",
+   "x": [
+    [
+     "👤 Users"
+    ],
+    [
+     "⚖️ Load balancer"
+    ],
+    [
+     "🖥️ Stateless app servers"
+    ],
+    [
+     "🗄️ Single primary database"
+    ]
+   ]
+  },
+  {
+   "id": "s20",
+   "t": 2,
+   "lv": 5,
+   "k": "s",
+   "q": "How would you defend an architecture decision to a sceptical executive?",
+   "a": "Use an architecture decision record: state the context, the options considered, the trade offs, the decision and its consequences, link it to business outcomes and risks, and show how it will be reviewed."
+  },
+  {
+   "id": "z1",
+   "t": 0,
+   "lv": 3,
+   "k": "m",
+   "q": "Which storage redundancy keeps copies in three zones of one region?",
+   "a": "ZRS",
+   "y": "ZRS replicates synchronously across three availability zones.",
+   "w": [
+    "LRS",
+    "GRS"
+   ]
+  },
+  {
+   "id": "z2",
+   "t": 0,
+   "lv": 2,
+   "k": "t",
+   "q": "True or false: Azure Key Vault can store secrets, keys and certificates.",
+   "a": true,
+   "y": "Key Vault manages all three."
+  },
+  {
+   "id": "z3",
+   "t": 0,
+   "lv": 4,
+   "k": "f",
+   "q": "A managed identity that lives and dies with one resource is called system ____ managed identity.",
+   "a": [
+    "assigned"
+   ],
+   "y": "System assigned identities are deleted with the resource."
+  },
+  {
+   "id": "z4",
+   "t": 0,
+   "lv": 3,
+   "k": "x",
+   "q": "Match the need to the Azure tool.",
+   "a": [
+    [
+     "Metrics and logs for resources",
+     "Azure Monitor"
+    ],
+    [
+     "Threat protection for workloads",
+     "Microsoft Defender for Cloud"
+    ],
+    [
+     "Application performance tracing",
+     "Application Insights"
+    ],
+    [
+     "Cost visibility and budgets",
+     "Cost Management"
+    ]
+   ]
+  },
+  {
+   "id": "z5",
+   "t": 0,
+   "lv": 3,
+   "k": "b",
+   "q": "Which messaging service fits: Event Grid, Event Hubs or Service Bus?",
+   "a": {
+    "Event Grid": [
+     "React to a blob being created",
+     "Route resource events"
+    ],
+    "Event Hubs": [
+     "Ingest millions of telemetry events",
+     "Stream clickstream data"
+    ],
+    "Service Bus": [
+     "Process orders with dead lettering",
+     "Ordered transactional messages"
+    ]
+   }
+  },
+  {
+   "id": "z6",
+   "t": 0,
+   "lv": 5,
+   "k": "m",
+   "q": "Case: A client wants identical infrastructure deployed to many subscriptions. Best approach?",
+   "a": "Infrastructure as code with templates such as Bicep",
+   "y": "Templates make deployments repeatable and reviewable.",
+   "w": [
+    "Click through the portal each time",
+    "Copy VMs by hand"
+   ]
+  },
+  {
+   "id": "i1",
+   "t": 1,
+   "lv": 1,
+   "k": "t",
+   "q": "True or false: An LLM knows about events after its training unless it is given tools or data.",
+   "a": false,
+   "y": "Models need retrieval or tools for fresh facts."
+  },
+  {
+   "id": "i2",
+   "t": 1,
+   "lv": 2,
+   "k": "m",
+   "q": "What does a system prompt mainly do?",
+   "a": "Sets the model's role, rules and tone",
+   "y": "It frames how the model should behave.",
+   "w": [
+    "Stores chat history forever",
+    "Trains the model weights"
+   ]
+  },
+  {
+   "id": "i3",
+   "t": 1,
+   "lv": 3,
+   "k": "f",
+   "q": "Splitting a long document into smaller parts before indexing is called ____.",
+   "a": [
+    "chunking"
+   ],
+   "y": "Chunking makes retrieval precise."
+  },
+  {
+   "id": "i4",
+   "t": 1,
+   "lv": 3,
+   "k": "x",
+   "q": "Match the Azure AI service to its job.",
+   "a": [
+    [
+     "Azure OpenAI",
+     "Hosted large language models"
+    ],
+    [
+     "Azure AI Search",
+     "Retrieval over your content"
+    ],
+    [
+     "Azure AI Content Safety",
+     "Detect harmful content"
+    ],
+    [
+     "Azure AI Document Intelligence",
+     "Extract data from documents"
+    ]
+   ]
+  },
+  {
+   "id": "i5",
+   "t": 1,
+   "lv": 4,
+   "k": "m",
+   "q": "Case: A bank wants an assistant that never reveals other customers' data. What matters most?",
+   "a": "Enforce permissions at retrieval and in tools",
+   "y": "Never place unauthorised data in the prompt.",
+   "w": [
+    "Use a higher temperature",
+    "Make the prompt longer"
+   ]
+  },
+  {
+   "id": "p1",
+   "t": 3,
+   "lv": 1,
+   "k": "m",
+   "q": "What is the main goal of a discovery call?",
+   "a": "Understand the client's goals, pains and constraints",
+   "y": "Discovery shapes everything that follows.",
+   "w": [
+    "Close the deal",
+    "Present every product feature"
+   ]
+  },
+  {
+   "id": "p2",
+   "t": 3,
+   "lv": 2,
+   "k": "t",
+   "q": "True or false: A good presales architect talks more than the client during discovery.",
+   "a": false,
+   "y": "Good discovery is mostly listening."
+  },
+  {
+   "id": "p3",
+   "t": 3,
+   "lv": 3,
+   "k": "f",
+   "q": "BANT stands for budget, authority, need and ____.",
+   "a": [
+    "timeline"
+   ],
+   "y": "Timeline completes BANT."
+  },
+  {
+   "id": "p4",
+   "t": 3,
+   "lv": 3,
+   "k": "o",
+   "q": "Put a good demo flow in order.",
+   "a": [
+    "Recap the client's goal",
+    "Show the business problem",
+    "Demonstrate the solution on their scenario",
+    "Summarise value and risks",
+    "Agree next steps"
+   ]
+  },
+  {
+   "id": "p5",
+   "t": 3,
+   "lv": 3,
+   "k": "x",
+   "q": "Match the term to its meaning.",
+   "a": [
+    [
+     "Win theme",
+     "Why the client should choose you"
+    ],
+    [
+     "Assumption",
+     "What the price and plan rely on"
+    ],
+    [
+     "Risk register",
+     "List of risks and mitigations"
+    ],
+    [
+     "Value proposition",
+     "Outcome the client gets"
+    ]
+   ]
+  },
+  {
+   "id": "p6",
+   "t": 3,
+   "lv": 4,
+   "k": "b",
+   "q": "Is each item a feature or a benefit?",
+   "a": {
+    "Feature": [
+     "Zone redundant database",
+     "Built in web application firewall"
+    ],
+    "Benefit": [
+     "Less downtime for customers",
+     "Lower risk of a breach"
+    ]
+   }
+  },
+  {
+   "id": "p7",
+   "t": 3,
+   "lv": 5,
+   "k": "m",
+   "q": "Case: The executive sponsor leaves mid deal. What is your first move?",
+   "a": "Rebuild sponsorship and re validate the business case with the new owner",
+   "y": "Deals need a champion and a current business case.",
+   "w": [
+    "Wait quietly for news",
+    "Send a lower price"
+   ]
+  },
+  {
+   "id": "p8",
+   "t": 3,
+   "lv": 4,
+   "k": "s",
+   "q": "How do you handle an RFP requirement you cannot meet today?",
+   "a": "Be transparent: state the gap, offer a workaround or a dated roadmap, quantify the impact, and avoid false compliance claims."
   }
  ],
  "retire": [],
