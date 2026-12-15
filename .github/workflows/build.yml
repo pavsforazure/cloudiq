@@ -13,6 +13,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+      - run: mkdir -p ~/.android && cp debug.keystore ~/.android/debug.keystore
       - run: mkdir -p www && cp index.html www/index.html
       - run: npm install
       - run: npx cap add android
