@@ -46,6 +46,14 @@ for name, m in dens.items():
     rd.paste(sq, (0, 0), mask); rd.save(os.path.join(mip, "ic_launcher_round.png"))
     dr = os.path.join(res, "drawable-" + name); os.makedirs(dr, exist_ok=True)
     flame(int(24 * m)).save(os.path.join(dr, "ic_stat_icon.png"))
+# notification avatar: Nimbus in a round badge, shown at the right of each reminder
+for name, m in dens.items():
+    sz = int(64 * m)
+    badge = Image.new("RGBA", (sz * 4, sz * 4), (0, 0, 0, 0)); ImageDraw.Draw(badge).ellipse([0, 0, sz * 4 - 1, sz * 4 - 1], fill=NAVY)
+    inner = big.resize((int(sz * 4 * .8), int(sz * 4 * .8)), Image.LANCZOS)
+    badge.paste(inner, ((sz * 4 - inner.width) // 2, (sz * 4 - inner.height) // 2), inner)
+    dr = os.path.join(res, "drawable-" + name); os.makedirs(dr, exist_ok=True)
+    badge.resize((sz, sz), Image.LANCZOS).save(os.path.join(dr, "nimbus_large.png"))
 for p in glob.glob(os.path.join(res, "drawable*", "splash.png")):
     w, h = Image.open(p).size
     s = Image.new("RGBA", (w, h), NAVY); side = int(min(w, h) * .45)
