@@ -25,3 +25,4 @@ jobs:
         with:
           name: cloud-streak-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+
