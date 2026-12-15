@@ -1,5 +1,5 @@
 {
- "version": 3,
+ "version": 4,
  "questions": [
   {
    "id": "v1",
@@ -2307,6 +2307,514 @@
     "Keyword only with no ranking",
     "Random sampling",
     "Exact match on file names"
+   ]
+  },
+  {
+   "id": "a901_1",
+   "t": 1,
+   "lv": 1,
+   "k": "m",
+   "q": "Which responsible AI principle says people should understand how and why an AI system produced a result?",
+   "a": "Transparency",
+   "ex": "AI-901",
+   "dm": 0,
+   "y": "Transparency means explaining what the system does and why.",
+   "w": [
+    "Fairness",
+    "Privacy and security",
+    "Inclusiveness"
+   ]
+  },
+  {
+   "id": "a901_2",
+   "t": 1,
+   "lv": 2,
+   "k": "m",
+   "q": "A loan model approves fewer applications from one demographic group with similar finances. Which principle is most directly affected?",
+   "a": "Fairness",
+   "ex": "AI-901",
+   "dm": 0,
+   "y": "Fairness means similar people should get similar outcomes.",
+   "w": [
+    "Reliability and safety",
+    "Accountability",
+    "Inclusiveness"
+   ]
+  },
+  {
+   "id": "a901_3",
+   "t": 1,
+   "lv": 2,
+   "k": "m",
+   "q": "Which type of AI workload generates new text, images or code from a prompt?",
+   "a": "Generative AI",
+   "ex": "AI-901",
+   "dm": 0,
+   "y": "Generative models create new content.",
+   "w": [
+    "Anomaly detection",
+    "Forecasting",
+    "Classification"
+   ]
+  },
+  {
+   "id": "a901_4",
+   "t": 1,
+   "lv": 1,
+   "k": "t",
+   "q": "True or false: A language model's output is always factually correct because it learned from large amounts of text.",
+   "a": false,
+   "ex": "AI-901",
+   "dm": 0,
+   "y": "Fluent output can still be wrong. This is called hallucination."
+  },
+  {
+   "id": "a901_5",
+   "t": 1,
+   "lv": 3,
+   "k": "m",
+   "q": "What are tokens in a language model?",
+   "a": "Chunks of text the model reads and writes, which also drive cost and limits",
+   "ex": "AI-901",
+   "dm": 0,
+   "y": "Usage and context limits are measured in tokens.",
+   "w": [
+    "Encryption keys for the model",
+    "The training datasets",
+    "GPU cores"
+   ]
+  },
+  {
+   "id": "a901_6",
+   "t": 1,
+   "lv": 2,
+   "k": "x",
+   "q": "Match the AI workload to the example.",
+   "a": [
+    [
+     "Computer vision",
+     "Reading text from a photo of a receipt"
+    ],
+    [
+     "Natural language processing",
+     "Detecting sentiment in reviews"
+    ],
+    [
+     "Speech",
+     "Transcribing a phone call"
+    ],
+    [
+     "Generative AI",
+     "Drafting an email from bullet points"
+    ]
+   ],
+   "ex": "AI-901",
+   "dm": 0
+  },
+  {
+   "id": "a901_7",
+   "t": 1,
+   "lv": 2,
+   "k": "b",
+   "q": "Is each scenario traditional machine learning or generative AI?",
+   "a": {
+    "Machine learning": [
+     "Predicting next month's sales",
+     "Flagging fraudulent card payments"
+    ],
+    "Generative AI": [
+     "Writing a product description",
+     "Creating an image from a text prompt"
+    ]
+   },
+   "ex": "AI-901",
+   "dm": 0
+  },
+  {
+   "id": "a901_8",
+   "t": 1,
+   "lv": 3,
+   "k": "m",
+   "q": "An assistant must answer from your company policies without inventing details. Which technique helps most?",
+   "a": "Grounding with retrieval augmented generation",
+   "ex": "AI-901",
+   "dm": 0,
+   "y": "Retrieval supplies the facts the model should use.",
+   "w": [
+    "Raising the temperature",
+    "Shortening the prompt",
+    "Using a larger image size"
+   ]
+  },
+  {
+   "id": "a901_9",
+   "t": 1,
+   "lv": 2,
+   "k": "m",
+   "q": "In Microsoft Foundry, how does your app call a model?",
+   "a": "Through a model deployment in a Foundry project, which exposes an endpoint",
+   "ex": "AI-901",
+   "dm": 1,
+   "y": "Deployments make models callable.",
+   "w": [
+    "Through a virtual network peering",
+    "Through an Azure Policy assignment",
+    "Through a resource lock"
+   ]
+  },
+  {
+   "id": "a901_10",
+   "t": 1,
+   "lv": 3,
+   "k": "m",
+   "q": "Which setting makes a model's responses more focused and repeatable?",
+   "a": "A lower temperature",
+   "ex": "AI-901",
+   "dm": 1,
+   "y": "Lower temperature reduces randomness.",
+   "w": [
+    "A higher temperature",
+    "A larger max token limit",
+    "A longer system message"
+   ]
+  },
+  {
+   "id": "a901_11",
+   "t": 1,
+   "lv": 3,
+   "k": "m",
+   "q": "Your app must block harmful content in prompts and responses. Which capability fits?",
+   "a": "Content safety filters, also called guardrails",
+   "ex": "AI-901",
+   "dm": 1,
+   "y": "Filters screen both inputs and outputs.",
+   "w": [
+    "A bigger context window",
+    "Private endpoints only",
+    "A faster GPU"
+   ]
+  },
+  {
+   "id": "a901_12",
+   "t": 1,
+   "lv": 3,
+   "k": "m",
+   "q": "What does a system prompt do in an AI agent?",
+   "a": "Sets the agent's role, rules and tone for every conversation",
+   "ex": "AI-901",
+   "dm": 1,
+   "y": "It frames behaviour before the user speaks.",
+   "w": [
+    "Stores user passwords",
+    "Trains the model weights",
+    "Selects the Azure region"
+   ]
+  },
+  {
+   "id": "a901_13",
+   "t": 1,
+   "lv": 2,
+   "k": "o",
+   "q": "Put the steps of building a simple generative AI app in order.",
+   "a": [
+    "Choose and deploy a model",
+    "Write instructions and test prompts",
+    "Connect your data or tools",
+    "Evaluate results and add safety controls",
+    "Publish and monitor the app"
+   ],
+   "ex": "AI-901",
+   "dm": 1
+  },
+  {
+   "id": "a901_14",
+   "t": 1,
+   "lv": 4,
+   "k": "m",
+   "q": "Case: A retailer's chatbot sometimes quotes outdated prices. What is the best fix?",
+   "a": "Ground the bot on the current price catalogue with retrieval",
+   "ex": "AI-901",
+   "dm": 1,
+   "y": "Fresh data belongs in retrieval, not in the model's memory.",
+   "w": [
+    "Raise the temperature",
+    "Retrain the model from scratch every week",
+    "Make replies shorter"
+   ]
+  },
+  {
+   "id": "a901_15",
+   "t": 1,
+   "lv": 2,
+   "k": "t",
+   "q": "True or false: An AI agent can use tools such as search or functions to take actions, not only generate text.",
+   "a": true,
+   "ex": "AI-901",
+   "dm": 1,
+   "y": "Tool use is what makes agents act."
+  },
+  {
+   "id": "a901_16",
+   "t": 1,
+   "lv": 3,
+   "k": "f",
+   "q": "A numeric representation of text that captures meaning for similarity search is called an ____.",
+   "a": [
+    "embedding"
+   ],
+   "ex": "AI-901",
+   "dm": 1,
+   "y": "Embeddings place similar meanings close together."
+  },
+  {
+   "id": "saa_1",
+   "t": 2,
+   "lv": 4,
+   "k": "m",
+   "q": "Case: An EC2 application must read objects from one S3 bucket with no long term credentials on the instance. What is the best practice?",
+   "a": "Attach an IAM role with least privilege to the instance",
+   "ex": "SAA-C03",
+   "dm": 0,
+   "y": "Roles provide temporary credentials automatically.",
+   "w": [
+    "Store an IAM user's access keys in the AMI",
+    "Make the bucket public",
+    "Embed credentials in user data"
+   ]
+  },
+  {
+   "id": "saa_2",
+   "t": 2,
+   "lv": 4,
+   "k": "m",
+   "q": "Case: S3 data must be encrypted with keys the company controls and every key use must be auditable. Which option?",
+   "a": "SSE KMS with a customer managed key and CloudTrail logging",
+   "ex": "SAA-C03",
+   "dm": 0,
+   "y": "KMS keys give control and an audit trail.",
+   "w": [
+    "SSE S3 only",
+    "Base64 encoding on the client",
+    "Disable encryption and use a bucket policy"
+   ]
+  },
+  {
+   "id": "saa_3",
+   "t": 2,
+   "lv": 5,
+   "k": "m",
+   "q": "Case: No account in the organisation may disable CloudTrail, whatever local admins do. What do you use?",
+   "a": "A service control policy in AWS Organizations",
+   "ex": "SAA-C03",
+   "dm": 0,
+   "y": "SCPs set guardrails that local admins cannot override.",
+   "w": [
+    "An IAM policy in each account",
+    "A security group rule",
+    "A network ACL"
+   ]
+  },
+  {
+   "id": "saa_4",
+   "t": 2,
+   "lv": 4,
+   "k": "m",
+   "q": "Case: A web app needs protection from common web exploits such as SQL injection at the edge. Which service?",
+   "a": "AWS WAF on CloudFront or the Application Load Balancer",
+   "ex": "SAA-C03",
+   "dm": 0,
+   "y": "WAF inspects HTTP requests with managed rules.",
+   "w": [
+    "AWS Shield Standard only",
+    "Amazon Inspector",
+    "AWS Config"
+   ]
+  },
+  {
+   "id": "saa_5",
+   "t": 2,
+   "lv": 4,
+   "k": "m",
+   "q": "Case: A database must survive an Availability Zone failure with automatic failover and no application change. Which RDS feature?",
+   "a": "Multi AZ deployment",
+   "ex": "SAA-C03",
+   "dm": 1,
+   "y": "Multi AZ keeps a standby in another zone and fails over.",
+   "w": [
+    "A read replica in the same AZ",
+    "Manual snapshots only",
+    "A larger instance size"
+   ]
+  },
+  {
+   "id": "saa_6",
+   "t": 2,
+   "lv": 5,
+   "k": "m",
+   "q": "Case: Orders must not be lost if the processor is down for hours, and each customer's orders must be handled in order. Which service?",
+   "a": "An Amazon SQS FIFO queue",
+   "ex": "SAA-C03",
+   "dm": 1,
+   "y": "FIFO queues buffer messages and keep ordering.",
+   "w": [
+    "A standard queue with no ordering",
+    "An SNS topic with no subscribers",
+    "An instance store volume"
+   ]
+  },
+  {
+   "id": "saa_7",
+   "t": 2,
+   "lv": 5,
+   "k": "m",
+   "q": "Case: A critical web tier must survive the loss of an entire AWS Region with minimal downtime. Which approach?",
+   "a": "A multi Region design with Route 53 health checks and failover routing",
+   "ex": "SAA-C03",
+   "dm": 1,
+   "y": "Regional failure needs another Region.",
+   "w": [
+    "Multi AZ in one Region",
+    "A larger instance type",
+    "A single AZ with Auto Scaling"
+   ]
+  },
+  {
+   "id": "saa_8",
+   "t": 2,
+   "lv": 4,
+   "k": "t",
+   "q": "True or false: An Auto Scaling group spread across multiple Availability Zones helps keep capacity if one zone fails.",
+   "a": true,
+   "ex": "SAA-C03",
+   "dm": 1,
+   "y": "Instances are replaced in the healthy zones."
+  },
+  {
+   "id": "saa_9",
+   "t": 2,
+   "lv": 4,
+   "k": "m",
+   "q": "Case: A global audience downloads static media with high latency. Which service reduces it?",
+   "a": "Amazon CloudFront",
+   "ex": "SAA-C03",
+   "dm": 2,
+   "y": "A CDN caches content near users.",
+   "w": [
+    "AWS Direct Connect",
+    "Amazon RDS Multi AZ",
+    "AWS Backup"
+   ]
+  },
+  {
+   "id": "saa_10",
+   "t": 2,
+   "lv": 5,
+   "k": "m",
+   "q": "Case: A read heavy relational workload overloads the primary database. Which option scales reads with minimal change?",
+   "a": "Add read replicas and send read traffic to them",
+   "ex": "SAA-C03",
+   "dm": 2,
+   "y": "Replicas offload reads from the primary.",
+   "w": [
+    "Move to a smaller instance",
+    "Disable caching",
+    "Take hourly snapshots"
+   ]
+  },
+  {
+   "id": "saa_11",
+   "t": 2,
+   "lv": 4,
+   "k": "m",
+   "q": "Case: Microsecond reads are needed for a very read heavy key value workload. Which pairing?",
+   "a": "Amazon DynamoDB with DAX",
+   "ex": "SAA-C03",
+   "dm": 2,
+   "y": "DAX is an in memory cache for DynamoDB.",
+   "w": [
+    "Amazon S3 Glacier",
+    "Amazon Redshift",
+    "AWS Snowball"
+   ]
+  },
+  {
+   "id": "saa_12",
+   "t": 2,
+   "lv": 5,
+   "k": "m",
+   "q": "Case: Many EC2 instances across zones need shared POSIX file storage. Which service?",
+   "a": "Amazon EFS",
+   "ex": "SAA-C03",
+   "dm": 2,
+   "y": "EFS is a managed shared file system across zones.",
+   "w": [
+    "Amazon EBS gp3",
+    "Amazon S3 Glacier",
+    "An instance store volume"
+   ]
+  },
+  {
+   "id": "saa_13",
+   "t": 2,
+   "lv": 4,
+   "k": "m",
+   "q": "Case: A fault tolerant batch job can be interrupted and must run at the lowest compute price. Which purchase option?",
+   "a": "Spot Instances",
+   "ex": "SAA-C03",
+   "dm": 3,
+   "y": "Spot offers deep discounts for interruptible work.",
+   "w": [
+    "On Demand only",
+    "Dedicated Hosts",
+    "Three year Reserved Instances"
+   ]
+  },
+  {
+   "id": "saa_14",
+   "t": 2,
+   "lv": 4,
+   "k": "m",
+   "q": "Case: Steady 24x7 production servers will run for at least 3 years. Which option gives the biggest discount?",
+   "a": "Savings Plans or Reserved Instances on a 3 year term",
+   "ex": "SAA-C03",
+   "dm": 3,
+   "y": "Long commitments earn the deepest discounts.",
+   "w": [
+    "Spot Instances",
+    "Capacity Reservations alone",
+    "Simply larger instances"
+   ]
+  },
+  {
+   "id": "saa_15",
+   "t": 2,
+   "lv": 4,
+   "k": "m",
+   "q": "Case: Objects are accessed unpredictably and the team wants automatic cost optimisation. Which storage class?",
+   "a": "S3 Intelligent Tiering",
+   "ex": "SAA-C03",
+   "dm": 3,
+   "y": "It moves objects between tiers automatically.",
+   "w": [
+    "S3 Glacier Deep Archive",
+    "S3 One Zone IA",
+    "S3 Express One Zone"
+   ]
+  },
+  {
+   "id": "saa_16",
+   "t": 2,
+   "lv": 5,
+   "k": "m",
+   "q": "Case: Data must be kept 7 years for compliance, is almost never read and can take up to 12 hours to retrieve. Lowest cost class?",
+   "a": "S3 Glacier Deep Archive",
+   "ex": "SAA-C03",
+   "dm": 3,
+   "y": "Deep Archive is the cheapest class for rarely read data.",
+   "w": [
+    "S3 Standard",
+    "S3 Standard IA",
+    "S3 Intelligent Tiering"
    ]
   }
  ],
