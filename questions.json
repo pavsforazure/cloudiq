@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 6,
  "questions": [
   {
    "id": "v1",
@@ -26,20 +26,6 @@
     "Store them in a vector index",
     "Retrieve the best matches for a question",
     "Send matches and question to the LLM"
-   ]
-  },
-  {
-   "id": "v3",
-   "t": 3,
-   "lv": 2,
-   "k": "o",
-   "q": "Put the presales cycle in order.",
-   "a": [
-    "Discovery",
-    "Solution design",
-    "Proposal and pricing",
-    "Demo or POC",
-    "Negotiation and close"
    ]
   },
   {
@@ -263,25 +249,6 @@
     "Raise the temperature"
    ],
    "y": "Limits and escalation stop runaway loops."
-  },
-  {
-   "id": "r5",
-   "t": 3,
-   "lv": 3,
-   "k": "s",
-   "q": "What is the difference between a POC and a pilot?",
-   "a": "A POC proves technical feasibility on a small scope. A pilot runs the solution with real users in a limited production setting."
-  },
-  {
-   "id": "r6",
-   "t": 3,
-   "lv": 2,
-   "k": "f",
-   "q": "A request for information is abbreviated ____.",
-   "a": [
-    "rfi"
-   ],
-   "y": "An RFI gathers information before a formal RFP."
   },
   {
    "id": "h1",
@@ -569,152 +536,6 @@
    "k": "s",
    "q": "Explain how you would reduce hallucinations in a customer facing policy bot.",
    "a": "Ground answers with RAG over approved documents, require citations, say I don't know when retrieval is weak, test with a representative set, add guardrails, and route low confidence cases to a human."
-  },
-  {
-   "id": "h21",
-   "t": 3,
-   "lv": 4,
-   "k": "m",
-   "q": "Case: The CTO loves the demo but procurement stalls. What is the most likely gap?",
-   "a": "No business case or economic buyer alignment",
-   "y": "Technical enthusiasm does not release budget without a business case.",
-   "w": [
-    "The demo had too few slides",
-    "Your price was too low"
-   ]
-  },
-  {
-   "id": "h22",
-   "t": 3,
-   "lv": 5,
-   "k": "m",
-   "q": "Case: A competitor undercuts you by 20 percent. Strongest response?",
-   "a": "Reframe on total value and risk, then offer scoped options",
-   "y": "Compete on value and offer choices instead of racing on price.",
-   "w": [
-    "Match the price immediately",
-    "Criticise the competitor"
-   ]
-  },
-  {
-   "id": "h23",
-   "t": 3,
-   "lv": 4,
-   "k": "t",
-   "q": "True or false: Showing only the best case ROI makes a proposal more credible.",
-   "a": false,
-   "y": "Credibility comes from ranges, assumptions and sensitivity."
-  },
-  {
-   "id": "h24",
-   "t": 3,
-   "lv": 5,
-   "k": "t",
-   "q": "True or false: A fixed price bid with vague assumptions shifts risk to the vendor.",
-   "a": true,
-   "y": "Vague scope in a fixed price means the vendor absorbs the overruns."
-  },
-  {
-   "id": "h25",
-   "t": 3,
-   "lv": 4,
-   "k": "f",
-   "q": "The person who can approve the budget is the ____ buyer.",
-   "a": [
-    "economic"
-   ],
-   "y": "The economic buyer controls the budget."
-  },
-  {
-   "id": "h26",
-   "t": 3,
-   "lv": 4,
-   "k": "o",
-   "q": "Put the response to a large RFP in order.",
-   "a": [
-    "Qualify the opportunity",
-    "Plan the team and win themes",
-    "Draft solution and pricing",
-    "Review and risk check",
-    "Submit and prepare for clarifications"
-   ]
-  },
-  {
-   "id": "h27",
-   "t": 3,
-   "lv": 4,
-   "k": "x",
-   "q": "Match the document to its purpose.",
-   "a": [
-    [
-     "RFI",
-     "Gather information"
-    ],
-    [
-     "RFP",
-     "Request a formal proposal"
-    ],
-    [
-     "SOW",
-     "Define scope and deliverables"
-    ],
-    [
-     "SLA",
-     "Set service targets"
-    ]
-   ]
-  },
-  {
-   "id": "h28",
-   "t": 3,
-   "lv": 5,
-   "k": "b",
-   "q": "Who owns it in a cloud migration: Vendor, Client or Shared?",
-   "a": {
-    "Vendor": [
-     "Landing zone build",
-     "Migration runbooks"
-    ],
-    "Client": [
-     "Business sign off",
-     "Data ownership decisions"
-    ],
-    "Shared": [
-     "Cutover planning",
-     "Security governance"
-    ]
-   }
-  },
-  {
-   "id": "h29",
-   "t": 3,
-   "lv": 5,
-   "k": "d",
-   "q": "Tap the weakest link in this proposal flow.",
-   "a": "💰 Pricing with no assumptions",
-   "y": "Pricing without written assumptions leaves the scope open to dispute.",
-   "x": [
-    [
-     "🔍 Discovery"
-    ],
-    [
-     "🧩 Solution"
-    ],
-    [
-     "💰 Pricing with no assumptions"
-    ],
-    [
-     "📄 Proposal"
-    ]
-   ]
-  },
-  {
-   "id": "h30",
-   "t": 3,
-   "lv": 5,
-   "k": "s",
-   "q": "A client wants a fixed price for an unclear scope. How do you respond?",
-   "a": "Propose phases: a paid discovery to define scope, then a fixed price per phase, with written assumptions, change control and clear client responsibilities."
   },
   {
    "id": "s1",
@@ -1173,116 +994,6 @@
     "Use a higher temperature",
     "Make the prompt longer"
    ]
-  },
-  {
-   "id": "p1",
-   "t": 3,
-   "lv": 1,
-   "k": "m",
-   "q": "What is the main goal of a discovery call?",
-   "a": "Understand the client's goals, pains and constraints",
-   "y": "Discovery shapes everything that follows.",
-   "w": [
-    "Close the deal",
-    "Present every product feature"
-   ]
-  },
-  {
-   "id": "p2",
-   "t": 3,
-   "lv": 2,
-   "k": "t",
-   "q": "True or false: A good presales architect talks more than the client during discovery.",
-   "a": false,
-   "y": "Good discovery is mostly listening."
-  },
-  {
-   "id": "p3",
-   "t": 3,
-   "lv": 3,
-   "k": "f",
-   "q": "BANT stands for budget, authority, need and ____.",
-   "a": [
-    "timeline"
-   ],
-   "y": "Timeline completes BANT."
-  },
-  {
-   "id": "p4",
-   "t": 3,
-   "lv": 3,
-   "k": "o",
-   "q": "Put a good demo flow in order.",
-   "a": [
-    "Recap the client's goal",
-    "Show the business problem",
-    "Demonstrate the solution on their scenario",
-    "Summarise value and risks",
-    "Agree next steps"
-   ]
-  },
-  {
-   "id": "p5",
-   "t": 3,
-   "lv": 3,
-   "k": "x",
-   "q": "Match the term to its meaning.",
-   "a": [
-    [
-     "Win theme",
-     "Why the client should choose you"
-    ],
-    [
-     "Assumption",
-     "What the price and plan rely on"
-    ],
-    [
-     "Risk register",
-     "List of risks and mitigations"
-    ],
-    [
-     "Value proposition",
-     "Outcome the client gets"
-    ]
-   ]
-  },
-  {
-   "id": "p6",
-   "t": 3,
-   "lv": 4,
-   "k": "b",
-   "q": "Is each item a feature or a benefit?",
-   "a": {
-    "Feature": [
-     "Zone redundant database",
-     "Built in web application firewall"
-    ],
-    "Benefit": [
-     "Less downtime for customers",
-     "Lower risk of a breach"
-    ]
-   }
-  },
-  {
-   "id": "p7",
-   "t": 3,
-   "lv": 5,
-   "k": "m",
-   "q": "Case: The executive sponsor leaves mid deal. What is your first move?",
-   "a": "Rebuild sponsorship and re validate the business case with the new owner",
-   "y": "Deals need a champion and a current business case.",
-   "w": [
-    "Wait quietly for news",
-    "Send a lower price"
-   ]
-  },
-  {
-   "id": "p8",
-   "t": 3,
-   "lv": 4,
-   "k": "s",
-   "q": "How do you handle an RFP requirement you cannot meet today?",
-   "a": "Be transparent: state the gap, offer a workaround or a dated roadmap, quantify the impact, and avoid false compliance claims."
   },
   {
    "id": "a305_1",
@@ -2816,9 +2527,554 @@
     "S3 Standard IA",
     "S3 Intelligent Tiering"
    ]
+  },
+  {
+   "id": "a900_9",
+   "t": 0,
+   "lv": 1,
+   "k": "m",
+   "q": "What is a benefit of cloud elasticity?",
+   "a": "Resources scale up and down with demand",
+   "ex": "AZ-900",
+   "dm": 0,
+   "y": "You add capacity when busy and release it when quiet.",
+   "w": [
+    "Hardware is bought once for the peak load",
+    "Capacity is fixed for a full year",
+    "Servers are never shared with others"
+   ]
+  },
+  {
+   "id": "a900_10",
+   "t": 0,
+   "lv": 2,
+   "k": "m",
+   "q": "Which term describes a service that keeps working when a component fails?",
+   "a": "High availability",
+   "ex": "AZ-900",
+   "dm": 0,
+   "y": "Redundant components keep the service running.",
+   "w": [
+    "Elasticity",
+    "Agility",
+    "Predictability"
+   ]
+  },
+  {
+   "id": "a900_11",
+   "t": 0,
+   "lv": 1,
+   "k": "t",
+   "q": "True or false: Under the shared responsibility model, the customer is always responsible for their own data and identities.",
+   "a": true,
+   "ex": "AZ-900",
+   "dm": 0,
+   "y": "Data, identities and access always remain the customer's responsibility."
+  },
+  {
+   "id": "a900_12",
+   "t": 0,
+   "lv": 2,
+   "k": "m",
+   "q": "Which Azure service gives you a Windows or Linux server with full control of the operating system?",
+   "a": "Azure Virtual Machines",
+   "ex": "AZ-900",
+   "dm": 1,
+   "y": "VMs are IaaS, so you manage the operating system.",
+   "w": [
+    "Azure Functions",
+    "Azure App Service",
+    "Azure Logic Apps"
+   ]
+  },
+  {
+   "id": "a900_13",
+   "t": 0,
+   "lv": 2,
+   "k": "m",
+   "q": "Which storage option is designed for massive amounts of unstructured data such as images and backups?",
+   "a": "Azure Blob Storage",
+   "ex": "AZ-900",
+   "dm": 1,
+   "y": "Blob storage holds unstructured objects at scale.",
+   "w": [
+    "Azure Queue Storage",
+    "Azure Disk Storage",
+    "Azure SQL Database"
+   ]
+  },
+  {
+   "id": "a900_14",
+   "t": 0,
+   "lv": 2,
+   "k": "x",
+   "q": "Match the networking service to what it does.",
+   "a": [
+    [
+     "Virtual Network",
+     "Private network inside Azure"
+    ],
+    [
+     "Load Balancer",
+     "Spreads traffic across VMs"
+    ],
+    [
+     "VPN Gateway",
+     "Encrypted tunnel over the internet"
+    ],
+    [
+     "ExpressRoute",
+     "Private connection that avoids the internet"
+    ]
+   ],
+   "ex": "AZ-900",
+   "dm": 1
+  },
+  {
+   "id": "a900_15",
+   "t": 0,
+   "lv": 2,
+   "k": "m",
+   "q": "Which service gives personalised recommendations to improve reliability, security and cost?",
+   "a": "Azure Advisor",
+   "ex": "AZ-900",
+   "dm": 2,
+   "y": "Advisor analyses your resources and recommends improvements.",
+   "w": [
+    "Azure Monitor",
+    "Azure Service Health",
+    "Azure Policy"
+   ]
+  },
+  {
+   "id": "a900_16",
+   "t": 0,
+   "lv": 2,
+   "k": "m",
+   "q": "Which feature organises subscriptions into a hierarchy so you can apply governance once?",
+   "a": "Management groups",
+   "ex": "AZ-900",
+   "dm": 2,
+   "y": "Policies and roles assigned at a management group flow down.",
+   "w": [
+    "Resource groups",
+    "Availability sets",
+    "Virtual networks"
+   ]
   }
  ],
- "retire": [],
+ "retire": [
+  "a900_5",
+  "a900_6",
+  "a900_7",
+  "a104_8",
+  "a901_12",
+  "13.2",
+  "a305_17"
+ ],
  "minLevel": {},
- "notes": "retire lists question ids to remove. minLevel hides easier questions per track (0 Azure, 1 AI, 2 Presales), for example {\"0\":2}."
+ "notes": "retire lists question ids to remove. minLevel hides easier questions per track (0 Azure, 1 AI, 2 Presales), for example {\"0\":2}.",
+ "fix": {
+  "v4": {
+   "a": [
+    [
+     "Run code in response to events",
+     "Azure Functions"
+    ],
+    [
+     "Store unstructured files",
+     "Blob Storage"
+    ],
+    [
+     "Global NoSQL database",
+     "Cosmos DB"
+    ],
+    [
+     "Dedicated private circuit from on premises to Azure",
+     "ExpressRoute"
+    ]
+   ]
+  },
+  "z4": {
+   "a": [
+    [
+     "Threat protection for workloads",
+     "Microsoft Defender for Cloud"
+    ],
+    [
+     "Budgets and spend analysis",
+     "Cost Management"
+    ],
+    [
+     "Alerts about Azure outages that affect you",
+     "Service Health"
+    ],
+    [
+     "Collect and analyse platform metrics and logs",
+     "Azure Monitor"
+    ]
+   ]
+  },
+  "i1": {
+   "q": "True or false: An LLM can know about events after its training date without tools or retrieval.",
+   "a": false,
+   "y": "Without retrieval or tools it only knows what was in its training data."
+  },
+  "h19": {
+   "q": "Tap the component that pulls untrusted web content into the prompt."
+  },
+  "a305_21": {
+   "y": "Container Apps jobs run to completion. The replica timeout defaults to 30 minutes and can be raised for longer runs."
+  },
+  "n8": {
+   "w": [
+    "Rely on transitive peering between the spokes",
+    "Give each spoke VM a public IP and use the internet",
+    "Enable gateway transit on the peerings only"
+   ]
+  },
+  "n9": {
+   "w": [
+    "Weekly backups copied to Archive storage",
+    "Rebuild the database from templates after an outage",
+    "Zone redundant configuration in a single region"
+   ]
+  },
+  "z6": {
+   "w": [
+    "Click through the portal in each subscription",
+    "Share a managed image of one VM between subscriptions",
+    "Write a runbook that copies resource properties by hand"
+   ]
+  },
+  "a305_1": {
+   "w": [
+    "Ask each subscription owner to assign the same policy in their own subscription",
+    "Place a resource lock on every resource and document the exceptions",
+    "Give owners Contributor and review compliance by hand each quarter"
+   ]
+  },
+  "a305_2": {
+   "w": [
+    "Create a local user account in your directory for every customer user",
+    "A single tenant app registration with one shared secret for all customers",
+    "Issue each customer a shared access signature to sign in"
+   ]
+  },
+  "a305_3": {
+   "w": [
+    "A service principal whose client secret is stored in app settings",
+    "A client secret kept in a configuration file with restricted permissions",
+    "A storage account key held in a pipeline variable"
+   ]
+  },
+  "a305_5": {
+   "w": [
+    "Activity log alerts configured separately in each subscription",
+    "Network Watcher packet captures stored in each subscription",
+    "Azure Advisor recommendations exported once a week"
+   ]
+  },
+  "a305_8": {
+   "w": [
+    "A permanent Owner assignment protected by MFA",
+    "A shared break glass account used by the whole team",
+    "A custom role that includes every administrative permission"
+   ]
+  },
+  "a305_11": {
+   "w": [
+    "Premium block blob storage with a retention script",
+    "Azure Files premium shares with snapshots",
+    "Managed disks with daily snapshots kept for 10 years"
+   ]
+  },
+  "a305_12": {
+   "w": [
+    "Logic Apps writing every record into Table storage",
+    "Event Grid streaming events into Azure Cache for Redis",
+    "Azure Files shares copied over SMB each night"
+   ]
+  },
+  "a305_14": {
+   "w": [
+    "Long term retention backups restored after the outage",
+    "Zone redundant configuration in the primary region only",
+    "Nightly bacpac exports copied to another region"
+   ]
+  },
+  "a305_15": {
+   "w": [
+    "Daily Azure Backup snapshots restored in the other region",
+    "An availability set with two VMs in one datacentre",
+    "Monthly VHD copies to a storage account in another region"
+   ]
+  },
+  "a305_16": {
+   "w": [
+    "Zone redundant storage on the storage account only",
+    "A delete lock on the resource group",
+    "Regular rotation of the storage account keys"
+   ]
+  },
+  "a305_18": {
+   "w": [
+    "Place all instances in a single availability set",
+    "Use one VM with premium SSD disks",
+    "Run two VMs on the same dedicated host"
+   ]
+  },
+  "a305_25": {
+   "w": [
+    "Azure Site Recovery with a test failover",
+    "Azure Advisor cost recommendations",
+    "An Azure Policy compliance scan"
+   ]
+  },
+  "a305_26": {
+   "w": [
+    "NSGs applied on every network interface only",
+    "Service endpoints enabled on each spoke subnet",
+    "Public IP addresses on each VM with host firewalls"
+   ]
+  },
+  "a104_11": {
+   "w": [
+    "Azure Advisor security recommendations",
+    "Cost Management analysis",
+    "The subscription activity log only"
+   ]
+  },
+  "a900_4": {
+   "w": [
+    "Two availability zones inside one datacentre",
+    "A peering link between two virtual networks",
+    "Two subscriptions linked for billing"
+   ]
+  },
+  "h1": {
+   "w": [
+    "A Point to Site VPN over the internet",
+    "A public IP address protected by an NSG",
+    "A Site to Site VPN with a larger gateway SKU"
+   ]
+  },
+  "10.3": {
+   "w": [
+    "Logged openly for debugging",
+    "Duplicated across every region",
+    "Sent to the model unchanged"
+   ]
+  },
+  "n18": {
+   "w": [
+    "Raise the temperature to reduce errors",
+    "Jump to a larger model first",
+    "Fine tune on yesterday's questions"
+   ]
+  },
+  "n19": {
+   "w": [
+    "Retrieve many more chunks for every question",
+    "Turn retrieval off and rely on the model",
+    "Run a second model to double check every answer"
+   ]
+  },
+  "i2": {
+   "w": [
+    "Stores the full chat history for later training",
+    "Changes the model weights during the chat",
+    "Chooses which Azure region serves the request"
+   ]
+  },
+  "i5": {
+   "w": [
+    "Use a higher temperature so answers vary",
+    "Make the system prompt longer and more polite",
+    "Ask the model to ignore other customers' data"
+   ]
+  },
+  "a103_1": {
+   "w": [
+    "Always choose the largest model to be safe",
+    "Choose the smallest model without testing it",
+    "Fine tune a model before running any evaluation"
+   ]
+  },
+  "a103_3": {
+   "w": [
+    "CPU and memory usage of the app servers",
+    "Storage capacity used by the index",
+    "Network egress charges for the month"
+   ]
+  },
+  "a103_4": {
+   "w": [
+    "Turn off monitoring to reduce overhead",
+    "Raise the temperature to shorten replies",
+    "Remove content filters to speed up responses"
+   ]
+  },
+  "a103_5": {
+   "w": [
+    "Fine tune the model nightly on yesterday's tickets",
+    "Raise the max tokens and keep the prompt short",
+    "Use a larger context window and skip retrieval"
+   ]
+  },
+  "a103_6": {
+   "w": [
+    "Give the agent every tool to speed up resolution",
+    "Hide tool errors from the model to avoid confusion",
+    "Make the system prompt longer and more polite"
+   ]
+  },
+  "a103_9": {
+   "w": [
+    "SQL injection through the image metadata",
+    "Cross site scripting in the image viewer",
+    "Session fixation in the login page"
+   ]
+  },
+  "a103_10": {
+   "w": [
+    "Free text summaries parsed later with regular expressions",
+    "An image generation model to draw the summary",
+    "Speech to text conversion of the emails"
+   ]
+  },
+  "a103_11": {
+   "w": [
+    "Index the raw image bytes directly",
+    "Retype every contract by hand into a database",
+    "Skip OCR and rely on the model's memory of the contracts"
+   ]
+  },
+  "a901_5": {
+   "w": [
+    "Encryption keys used to protect the model",
+    "The datasets the model was trained on",
+    "GPU cores that run the model"
+   ]
+  },
+  "a901_9": {
+   "w": [
+    "Through a virtual network peering to the model host",
+    "Through an Azure Policy assignment on the subscription",
+    "Through a resource lock on the project"
+   ]
+  },
+  "a901_11": {
+   "w": [
+    "A bigger context window for the prompt",
+    "Private endpoints on the model deployment",
+    "A faster GPU for the model host"
+   ]
+  },
+  "a901_14": {
+   "w": [
+    "Raise the temperature so answers vary",
+    "Retrain the model from scratch every week",
+    "Ask the model to make replies shorter"
+   ]
+  },
+  "r4": {
+   "w": [
+    "Remove all tools from the agent",
+    "Raise the temperature so it tries differently",
+    "Let it loop until it succeeds"
+   ]
+  },
+  "h11": {
+   "w": [
+    "Set the temperature to zero",
+    "Fine tune the model on those chunks",
+    "Switch to a smaller embedding model"
+   ]
+  },
+  "h12": {
+   "w": [
+    "A bigger context window",
+    "A higher temperature",
+    "A longer system prompt"
+   ]
+  },
+  "s1": {
+   "w": [
+    "Replace the need for testing",
+    "Calculate the cloud bill",
+    "Generate the production code automatically"
+   ]
+  },
+  "s18": {
+   "w": [
+    "The colour palette of the user interface",
+    "The choice of programming language",
+    "The number of developers on the team"
+   ]
+  },
+  "saa_1": {
+   "w": [
+    "Store an IAM user's access keys in the AMI",
+    "Make the S3 bucket public",
+    "Embed the access keys in user data"
+   ]
+  },
+  "saa_2": {
+   "w": [
+    "SSE S3 with AWS managed keys only",
+    "Client side Base64 encoding before upload",
+    "Disable encryption and rely on a bucket policy"
+   ]
+  },
+  "saa_3": {
+   "w": [
+    "An IAM policy applied in each account",
+    "A security group rule on the CloudTrail endpoint",
+    "A network ACL on the subnet"
+   ]
+  },
+  "saa_4": {
+   "w": [
+    "AWS Shield Standard on its own",
+    "Amazon Inspector scans on the instances",
+    "AWS Config rules on the load balancer"
+   ]
+  },
+  "saa_7": {
+   "w": [
+    "A Multi AZ design inside one Region",
+    "A larger instance type in the same AZ",
+    "A single AZ with Auto Scaling enabled"
+   ]
+  },
+  "saa_10": {
+   "w": [
+    "Move the database to a smaller instance",
+    "Disable caching in the application",
+    "Take hourly snapshots of the primary"
+   ]
+  },
+  "saa_11": {
+   "w": [
+    "Amazon S3 Glacier with expedited retrieval",
+    "Amazon Redshift with concurrency scaling",
+    "AWS Snowball Edge transfers"
+   ]
+  },
+  "saa_14": {
+   "w": [
+    "Spot Instances for the production fleet",
+    "On Demand Capacity Reservations only",
+    "Moving to larger instance sizes"
+   ]
+  },
+  "n29": {
+   "w": [
+    "Disable retries on the client",
+    "Only raise the client timeout",
+    "Add a second payment provider"
+   ]
+  }
+ }
 }
