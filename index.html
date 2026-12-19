@@ -183,6 +183,12 @@ nav{background:rgba(8,20,49,.86);backdrop-filter:blur(16px);border-top:1px solid
 .wv{min-height:190px;display:flex;align-items:center;justify-content:center;gap:12px}.wv .disc{width:66px;height:66px;border-radius:50%;background:rgba(255,255,255,.94);display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.35)}
 .dots{display:flex;justify-content:center;gap:8px;margin:10px 0 16px}.dots i{width:9px;height:9px;border-radius:5px;background:rgba(255,255,255,.22);transition:.3s}.dots i.on{width:26px;background:var(--sunc)}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important}}
+.ta{width:100%;box-sizing:border-box;background:var(--card2);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:12px;font:600 15px system-ui,Roboto,sans-serif;margin:6px 0}textarea.ta{min-height:84px;resize:vertical}
+.lb{font-weight:900;font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--mut);margin-top:10px}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.thumbs img{width:64px;height:112px;object-fit:cover;border-radius:10px;border:2px solid var(--line)}
+.brief h3{font-size:17px;margin:16px 0 4px;color:var(--ink)}.brief p,.brief li{font-size:15px;line-height:1.5;font-weight:600}.brief ul{padding-left:20px;margin:4px 0}
+.spin{display:inline-block;width:16px;height:16px;border:3px solid var(--line);border-top-color:var(--ink);border-radius:50%;animation:rot .8s linear infinite;vertical-align:middle;margin-right:8px}@keyframes rot{to{transform:rotate(360deg)}}
+.ivrow{display:flex;gap:10px;align-items:center}.ivrow .x{background:none;border:0;color:var(--mut);font-size:22px;padding:6px}
 </style></head><body><div id="app"></div><nav id="nav"></nav>
 <script>/* canvas-confetti, ISC licence */
 // canvas-confetti v1.9.4 built on 2025-10-25T05:14:56.640Z
@@ -1074,7 +1080,7 @@ nav{background:rgba(8,20,49,.86);backdrop-filter:blur(16px);border-top:1px solid
 
 </script>
 <script>(()=>{
-const APPV=13;
+const APPV=14;
 {let go=null;try{const o=JSON.parse(localStorage.getItem("ota")||"null");if(o&&o.html&&o.v>APPV){if(localStorage.getItem("otaTry")===String(o.v)&&localStorage.getItem("otaOk")!==String(o.v)){localStorage.removeItem("ota");localStorage.setItem("otaBad",String(o.v))}else{localStorage.setItem("otaTry",String(o.v));go=o.html}}}catch(e){}
 if(go){const run=()=>{document.open();document.write(go);document.close()};if(document.readyState==="complete")setTimeout(run,0);else addEventListener("load",()=>setTimeout(run,0));throw new Error("applying update")}}
 const U=[
@@ -1261,7 +1267,7 @@ while(out.length<20&&b.length){const tot=b.reduce((p,e)=>p+e.w*ft(e),0);let r=Ma
 const x=b.splice(i,1)[0].x,key=x.q.toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,48);if(used.has(key))continue;used.add(key);cnt[x.k]=(cnt[x.k]||0)+1;out.push(x)}
 const pk=new Set(out.map(x=>x.id));S.cyc[t]=[...cyL.filter(id=>!pk.has(id)),...pk].slice(-300);save();out=shuffle(out);const e=out.reduce((m,q,i)=>q.lv<out[m].lv?i:m,0);if(out.length)out.unshift(out.splice(e,1)[0]);return out}
 const hud=()=>`<div class="hud"><span>${ic("flame",22)} ${S.streak}</span><span>${ic("shield",22)} ${S.shield}</span><span>${ic("bolt",22)} ${S.xp}</span></div>`;
-function tabs(){nav.style.display="flex";nav.innerHTML=[["learn","home","Journey"],["review","loop","Review"],["exam","target","Exams"],["me","user","Me"]].map(x=>`<button data-x="${x[0]}" class="${S.tab===x[0]?"on":""}"><span>${ic(x[1],26)}</span>${x[2]}</button>`).join("");
+function tabs(){nav.style.display="flex";nav.innerHTML=[["learn","home","Journey"],["review","loop","Review"],["exam","target","Prep"],["me","user","Me"]].map(x=>`<button data-x="${x[0]}" class="${S.tab===x[0]?"on":""}"><span>${ic(x[1],26)}</span>${x[2]}</button>`).join("");
 nav.querySelectorAll("button").forEach(b=>b.onclick=()=>{sfx.tap();buzz();S.tab=b.dataset.x;save();show()})}
 function show(){if(!S.welcomed){welcome();return}tabs();scrollTo(0,0);({learn:journey,review,exam:examsView,me})[S.tab]();if(S.mus&&(MOOD!=="home"||!mt))music("home")}
 function learn(){const t=S.trk,L=S.lv[t],done=S.last===dn(),h=new Date().getHours(),mood=done?"proud":h>=21?"worried":"happy";
@@ -1508,8 +1514,83 @@ const b=pool.map(x=>{const s=S.st[x.id]||{n:0,c:0,w:0};let w=1+(s.n?0:1.5)+s.w*1
 while(out.length<n&&b.length){let r=Math.random()*b.reduce((p,e)=>p+e.w,0),i=0;for(;i<b.length-1;i++){r-=b[i].w;if(r<=0)break}out.push(b.splice(i,1)[0].x)}return shuffle(out)}
 const BADGE={"AZ-900":["Core","#3ddc97"],"AZ-104":["Assoc","#38bdf8"],"AZ-305":["Expert","#a78bfa"],"AI-103":["Assoc","#2dd4bf"],"AI-901":["Core","#5eead4"],"SAA-C03":["Assoc","#fb923c"]};
 const ring=p=>`<div class="ring" style="--p:${p}"><b>${p}%</b></div>`;
-function examsView(){app.innerHTML=hud()+`<h1>Exam prep</h1><p class="meta" style="text-transform:none;font-weight:600">Built on the official Microsoft Learn skills outlines. Questions are original, never exam dumps.</p>`+EXAMS.map(E=>{const r=readiness(E),b=BADGE[E.c]||["","#38bdf8"];return `<button class="btn exc" data-e="${E.c}" style="--bc:${b[1]}"><div class="bd"><div>${E.c}<small>${b[0]}</small></div></div><div style="flex:1"><b>${E.n}</b><br><span class="meta" style="text-transform:none;font-weight:700">${exBank(E.c).length} questions</span></div>${ring(r)}</button>`}).join("")+`<div class="card" style="font-weight:600;font-size:14px">AI-900 and AI-102 retired on 30 June 2026. AI-901 and AI-103 replace them. SAA-C03 is the AWS Solutions Architect exam, added for broad architect practice. More exams and questions arrive in regular batches.</div>`;
-app.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>{sfx.tap();examDetail(b.dataset.e)})}
+
+/* ===== Interview prep ===== */
+async function cx(content,o){o=o||{};const key=localStorage.getItem("ck");if(!key)throw new Error("add your API key in the Me tab first");
+const msgs=[{role:"user",content}];let out=[],j=null;
+for(let i=0;i<4;i++){const body={model:localStorage.getItem("cm")||"claude-sonnet-5-5",max_tokens:o.max||2000,messages:msgs};if(o.system)body.system=o.system;if(o.search)body.tools=[{type:"web_search_20250305",name:"web_search",max_uses:o.search}];
+const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},body:JSON.stringify(body)});
+j=await r.json();if(!r.ok)throw new Error((j.error&&j.error.message)||r.status);out=out.concat(j.content||[]);
+if(j.stop_reason==="pause_turn"){msgs.push({role:"assistant",content:j.content});continue}break}
+j.content=out;return j}
+function srcAll(j){const m=new Map();(j.content||[]).forEach(b=>{(b.citations||[]).forEach(c=>{if(c.url&&!m.has(c.url))m.set(c.url,c.title||c.url)});if(b.type==="web_search_tool_result"&&Array.isArray(b.content))b.content.forEach(c=>{if(c.url&&!m.has(c.url))m.set(c.url,c.title||c.url)})});return[...m].slice(0,8)}
+function mdLite(t){const L=esc(t).split("\n");let h="",ul=false;const inl=x=>x.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+for(const raw of L){const l=raw.trim();if(/^#{1,4}\s/.test(l)){if(ul){h+="</ul>";ul=false}h+="<h3>"+inl(l.replace(/^#{1,4}\s+/,""))+"</h3>"}
+else if(/^[-*]\s+/.test(l)){if(!ul){h+="<ul>";ul=true}h+="<li>"+inl(l.replace(/^[-*]\s+/,""))+"</li>"}
+else if(!l){if(ul){h+="</ul>";ul=false}}else{if(ul){h+="</ul>";ul=false}h+="<p>"+inl(l)+"</p>"}}
+if(ul)h+="</ul>";return h}
+function shrink(file,max=2000){return new Promise((res,rej)=>{const fr=new FileReader();fr.onerror=()=>rej(new Error("could not read the picture"));fr.onload=()=>{const im=new Image();im.onerror=()=>rej(new Error("not a picture"));im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);res({data:c.toDataURL("image/jpeg",.85).split(",")[1],url:c.toDataURL("image/jpeg",.4)})};im.src=fr.result};fr.readAsDataURL(file)})}
+let IVIMG=[];
+function interviewHome(){S.iv=S.iv||[];const past=S.iv.map((b,i)=>`<div class="ivrow"><button class="btn" data-o="${i}" style="flex:1"><b>${esc(b.role||"Role")}</b><br><span class="meta" style="text-transform:none;font-weight:700">${esc(b.company||"")} · ${new Date(b.ts).toLocaleDateString()}</span></button><button class="x" data-d="${i}" aria-label="Delete">✕</button></div>`).join("");
+app.innerHTML=hud()+`<h1>Interview prep</h1><p class="meta" style="text-transform:none;font-weight:600">Upload screenshots of a job post. I read the role, research the company on the web and write you a brief. Your screenshots are sent to Anthropic with your own key and are not stored.</p>
+<div class="card"><div class="lb" style="margin-top:0">About you (written once, used in every brief)</div><textarea class="ta" id="ivp" placeholder="Example: Pre sales specialist and proposal manager in an Azure and Data practice, 10 years, aiming for senior pre sales architect.">${esc(S.prof||"")}</textarea>
+<div class="lb">Job screenshots (up to 4)</div><input type="file" id="ivf" accept="image/*" multiple style="display:none"><button class="btn sky" id="ivc">📷 Choose screenshots</button><div class="thumbs" id="ivt"></div>
+<button class="btn go" id="ivr" disabled>Read the job post</button><div id="ivs" class="meta" style="text-transform:none;font-weight:700"></div></div>`+(past?`<div class="lb">Saved briefs</div>`+past:"")+`<button class="btn" id="ivb">Back</button>`;
+$("ivp").onchange=()=>{S.prof=$("ivp").value.slice(0,1200);save()};
+$("ivb").onclick=()=>{sfx.tap();examsView()};
+const thumbs=()=>{$("ivt").innerHTML=IVIMG.map(x=>`<img src="${x.url}">`).join("");$("ivr").disabled=!IVIMG.length};
+$("ivc").onclick=()=>{sfx.tap();$("ivf").click()};
+$("ivf").onchange=async e=>{const fs=[...e.target.files].slice(0,4);$("ivs").textContent="Preparing pictures...";try{IVIMG=await Promise.all(fs.map(f=>shrink(f)));$("ivs").textContent="";thumbs()}catch(er){$("ivs").textContent="Could not use that picture: "+er.message}};
+thumbs();
+$("ivr").onclick=async()=>{S.prof=$("ivp").value.slice(0,1200);save();sfx.tap();$("ivr").disabled=true;$("ivs").innerHTML='<span class="spin"></span>Reading the job post...';
+try{const content=IVIMG.map(x=>({type:"image",source:{type:"base64",media_type:"image/jpeg",data:x.data}})).concat([{type:"text",text:'These are screenshots of one job post, in reading order. Extract what is written, nothing more. Reply with JSON only, no other text, using this shape: {"role":"","company":"","location":"","seniority":"","responsibilities":["short phrases"],"requirements":["short phrases"],"skills":["short phrases"],"behavioural":["short phrases"],"unclear":"anything you could not read or are unsure of, else empty"}. If the company name is not visible, leave it empty. Do not use dashes in the text values.'}]);
+const j=await cx(content,{max:1500});const m=atext(j).match(/\{[\s\S]*\}/);if(!m)throw new Error("could not read a job post in those pictures");const jd=JSON.parse(m[0]);ivConfirm(jd)}catch(er){$("ivs").textContent="Problem: "+er.message;$("ivr").disabled=false}};
+app.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{sfx.tap();ivShow(S.iv[+b.dataset.o])});
+app.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{if(confirm("Delete this brief?")){S.iv.splice(+b.dataset.d,1);save();interviewHome()}})}
+function ivConfirm(jd){const L=a=>(Array.isArray(a)?a:[]).join("\n");
+app.innerHTML=hud()+`<h1>Check what I read</h1><p class="meta" style="text-transform:none;font-weight:600">Fix anything that looks wrong before I research. The company name matters most.</p>
+<div class="card"><div class="lb" style="margin-top:0">Company</div><input class="ta" id="jc" value="${esc(jd.company||"")}" placeholder="Company name"><div class="lb">Role</div><input class="ta" id="jr" value="${esc(jd.role||"")}"><div class="lb">Location</div><input class="ta" id="jl" value="${esc(jd.location||"")}">
+<div class="lb">Responsibilities</div><textarea class="ta" id="jp">${esc(L(jd.responsibilities))}</textarea><div class="lb">Requirements</div><textarea class="ta" id="jq">${esc(L(jd.requirements))}</textarea><div class="lb">Skills</div><textarea class="ta" id="jk">${esc(L(jd.skills))}</textarea><div class="lb">Behavioural traits</div><textarea class="ta" id="jb">${esc(L(jd.behavioural))}</textarea>${jd.unclear?`<p class="meta" style="text-transform:none;font-weight:700">Could not read clearly: ${esc(jd.unclear)}</p>`:""}</div>
+<button class="btn go" id="jg">Research the company and write my brief</button><div id="js" class="meta" style="text-transform:none;font-weight:700"></div><p class="meta" style="text-transform:none;font-weight:600">Uses web search with your API key. A brief usually costs a few cents to a few tens of cents.</p><button class="btn" id="jx">Back</button>`;
+$("jx").onclick=()=>{sfx.tap();interviewHome()};
+$("jg").onclick=async()=>{const co=$("jc").value.trim();if(!co){$("js").textContent="Add the company name first.";return}
+const g=id=>$(id).value.trim(),d={company:co,role:g("jr"),location:g("jl"),responsibilities:g("jp"),requirements:g("jq"),skills:g("jk"),behavioural:g("jb")};
+sfx.tap();$("jg").disabled=true;$("js").innerHTML='<span class="spin"></span>Researching '+esc(co)+'. This takes about a minute...';
+try{const j=await cx(ivPrompt(d),{max:3500,search:6,system:"You are a careful interview coach. Use web search for facts about the company and cite what you find. Never invent facts. If you cannot confirm something, say it is unconfirmed. Never use dashes (em dash, en dash or a hyphen used as punctuation) anywhere in your answer."});
+const txt=atext(j).trim();if(!txt)throw new Error("empty answer, please try again");
+const rec={ts:Date.now(),company:co,role:d.role,loc:d.location,jd:d,brief:txt,src:srcAll(j)};S.iv=S.iv||[];S.iv.unshift(rec);S.iv=S.iv.slice(0,12);save();ivShow(rec)}catch(er){$("js").textContent="Problem: "+er.message;$("jg").disabled=false}}}
+function ivPrompt(d){return `Today is ${new Date().toDateString()}.
+Candidate profile: ${S.prof||"not provided"}
+
+Job post (as read from screenshots and corrected by the candidate):
+Company: ${d.company}
+Role: ${d.role}
+Location: ${d.location}
+Responsibilities: ${d.responsibilities}
+Requirements: ${d.requirements}
+Skills: ${d.skills}
+Behavioural traits: ${d.behavioural}
+
+Research ${d.company} on the web, then write an interview preparation brief in plain text with these sections, each starting with a line beginning "## ":
+## What the company does
+Two or three sentences, then key facts such as size, main business lines, clients and geography. Only what you confirmed.
+## Where AI and cloud fit
+Their partnerships, platforms, offerings and recent announcements relevant to this role.
+## Recent news
+Up to five items from the last 12 months, each with the month and year.
+## What this role is really for
+In your own words, why the company is hiring this role and what success would look like in the first year, based on the job post and your research. Mark inference clearly as inference.
+## How you match
+Using the candidate profile, three strengths to lead with and up to three gaps to prepare for, tied to specific lines of the job post.
+## Talking points that show you did your homework
+Four specific points the candidate can weave into answers.
+## Not confirmed
+List anything you looked for but could not verify.
+Keep it tight and practical. Use "- " bullets. Do not pad.`}
+function ivShow(r){app.innerHTML=hud()+`<h1>${esc(r.role||"Brief")}</h1><p class="meta" style="text-transform:none;font-weight:700">${esc(r.company)} · ${new Date(r.ts).toLocaleDateString()}</p><div class="card brief">${mdLite(r.brief)}</div>`+(r.src&&r.src.length?`<div class="card"><div class="lb" style="margin-top:0">Sources</div>${r.src.map(x=>`<p><a class="lnk" target="_blank" rel="noopener" href="${esc(x[0])}">${esc(String(x[1]).slice(0,70))}</a></p>`).join("")}<p class="meta" style="text-transform:none;font-weight:600">Check the sources before you quote any fact in an interview.</p></div>`:"")+`<button class="btn" id="ib">Back</button>`;
+$("ib").onclick=()=>{sfx.tap();interviewHome()}}
+function examsView(){app.innerHTML=hud()+`<h1>Prep</h1><button class="btn sky" id="ivgo">🎤 Interview prep from a job post</button><div class="lb">Exams</div><p class="meta" style="text-transform:none;font-weight:600">Built on the official Microsoft Learn skills outlines. Questions are original, never exam dumps.</p>`+EXAMS.map(E=>{const r=readiness(E),b=BADGE[E.c]||["","#38bdf8"];return `<button class="btn exc" data-e="${E.c}" style="--bc:${b[1]}"><div class="bd"><div>${E.c}<small>${b[0]}</small></div></div><div style="flex:1"><b>${E.n}</b><br><span class="meta" style="text-transform:none;font-weight:700">${exBank(E.c).length} questions</span></div>${ring(r)}</button>`}).join("")+`<div class="card" style="font-weight:600;font-size:14px">AI-900 and AI-102 retired on 30 June 2026. AI-901 and AI-103 replace them. SAA-C03 is the AWS Solutions Architect exam, added for broad architect practice. More exams and questions arrive in regular batches.</div>`;
+app.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>{sfx.tap();examDetail(b.dataset.e)});$("ivgo").onclick=()=>{sfx.tap();IVIMG=[];interviewHome()}}
 function examDetail(c){const E=EXAMS.find(e=>e.c===c),s=exStats(E),tot=s.reduce((p,x)=>p+x.n,0),r=readiness(E),b=BADGE[E.c]||["","#38bdf8"];
 app.innerHTML=hud()+`<div class="exc" style="--bc:${b[1]};margin:10px 0"><div class="bd"><div>${E.c}<small>${b[0]}</small></div></div><div style="flex:1"><b style="font-size:19px">${E.n}</b><br><span class="meta" style="text-transform:none;font-weight:700">Skills measured as of ${E.as}</span></div>${ring(r)}</div>`+s.map(x=>`<div class="card"><div class="dom"><b>${x.d}</b><span class="wt">${x.w}</span></div><div class="stats"><span>${x.n} questions</span><span>covered ${Math.round(x.cov*100)}%</span><span>accuracy ${Math.round(x.acc*100)}%</span></div><div class="bar"><i style="width:${Math.round(x.cov*x.acc*100)}%"></i></div></div>`).join("")+
 `<button class="btn go" id="ep">Practice 20 by exam weight</button><button class="btn sky" id="ew">Drill my weakest domain</button><button class="btn" id="em">Mock exam: ${Math.min(40,tot)} questions, timed</button><p><a class="lnk" target="_blank" rel="noopener" href="${E.u}">${ic("book",16)} Official study guide</a></p><button class="btn" id="eb">Back</button>`;
