@@ -28,6 +28,47 @@ def flame(px):
     d.polygon([(12 * k, 1 * k), (6.5 * k, 14 * k), (17.5 * k, 14 * k)], fill="white")
     return im.resize((px, px), Image.LANCZOS)
 
+
+from PIL import ImageFilter, ImageChops
+S = 1024
+GOLD = (255, 196, 40, 255)
+
+def sky(px):
+    """Bright blue radial background, light high in the frame."""
+    g = Image.radial_gradient("L").resize((S, S), Image.LANCZOS)
+    g = ImageChops.offset(g, 0, -int(S * .3)).point(lambda v: min(255, int(v * 1.15)))
+    im = Image.composite(Image.new("RGB", (S, S), (14, 40, 120)), Image.new("RGB", (S, S), (70, 160, 255)), g)
+    return im.convert("RGBA").resize((px, px), Image.LANCZOS)
+
+def _ss(fn):
+    n = 3; l = Image.new("RGBA", (S * n, S * n), (0, 0, 0, 0)); fn(ImageDraw.Draw(l), n)
+    return l.resize((S, S), Image.LANCZOS)
+
+def _shadow(l, dy, blur, a):
+    sh = Image.new("RGBA", (S, S), (0, 0, 0, 0)); sh.paste((4, 10, 40, a), (0, 0), l.split()[3])
+    sh = sh.filter(ImageFilter.GaussianBlur(blur))
+    out = Image.new("RGBA", (S, S), (0, 0, 0, 0)); out.paste(sh, (0, dy), sh); out.alpha_composite(l); return out
+
+def _cloud(d, n):
+    k = 7.8 * n; X = 122 * n; Y = 190 * n; w = (255, 255, 255, 255)
+    def c(cx, cy, r): d.ellipse([X + (cx - r) * k, Y + (cy - r) * k, X + (cx + r) * k, Y + (cy + r) * k], fill=w)
+    c(24, 58, 20); c(50, 42, 27); c(76, 58, 20)
+    d.rounded_rectangle([X + 10 * k, Y + 50 * k, X + 90 * k, Y + 78 * k], radius=14 * k, fill=w)
+
+def _bolt(d, n):
+    d.polygon([(560*n, 360*n), (380*n, 640*n), (500*n, 640*n), (450*n, 880*n), (670*n, 560*n), (545*n, 560*n), (610*n, 360*n)], fill=GOLD)
+
+# cloud plus bolt on a transparent canvas, S x S
+HERO = _shadow(_ss(_cloud), 16, 18, 100)
+HERO.alpha_composite(_shadow(_ss(_bolt), 10, 12, 110))
+
+def hero(px, scale):
+    a = HERO.resize((int(px * scale), int(px * scale)), Image.LANCZOS)
+    out = Image.new("RGBA", (px, px), (0, 0, 0, 0)); out.paste(a, ((px - a.width) // 2, (px - a.height) // 2), a); return out
+
+def icon(px, scale=1.0):
+    im = sky(px); im.alpha_composite(hero(px, scale)); return im
+
 big = art(1024)
 dens = {"mdpi": 1, "hdpi": 1.5, "xhdpi": 2, "xxhdpi": 3, "xxxhdpi": 4}
 os.makedirs(os.path.join(res, "values"), exist_ok=True)
@@ -36,11 +77,8 @@ open(os.path.join(res, "values", "ic_launcher_background.xml"), "w").write(
 for name, m in dens.items():
     mip = os.path.join(res, "mipmap-" + name); os.makedirs(mip, exist_ok=True)
     fg = int(108 * m); lg = int(48 * m)
-    f = Image.new("RGBA", (fg, fg), (0, 0, 0, 0))
-    a = big.resize((int(fg * .62), int(fg * .62)), Image.LANCZOS)
-    f.paste(a, ((fg - a.width) // 2, (fg - a.height) // 2), a); f.save(os.path.join(mip, "ic_launcher_foreground.png"))
-    sq = Image.new("RGBA", (lg, lg), NAVY); b = big.resize((int(lg * .82), int(lg * .82)), Image.LANCZOS)
-    sq.paste(b, ((lg - b.width) // 2, (lg - b.height) // 2), b); sq.save(os.path.join(mip, "ic_launcher.png"))
+    f = icon(fg, .64); f.save(os.path.join(mip, "ic_launcher_foreground.png"))
+    sq = icon(lg, .92); sq.save(os.path.join(mip, "ic_launcher.png"))
     rd = Image.new("RGBA", (lg, lg), (0, 0, 0, 0)); mask = Image.new("L", (lg * 4, lg * 4), 0)
     ImageDraw.Draw(mask).ellipse([0, 0, lg * 4 - 1, lg * 4 - 1], fill=255); mask = mask.resize((lg, lg), Image.LANCZOS)
     rd.paste(sq, (0, 0), mask); rd.save(os.path.join(mip, "ic_launcher_round.png"))
@@ -57,5 +95,5 @@ for name, m in dens.items():
 for p in glob.glob(os.path.join(res, "drawable*", "splash.png")):
     w, h = Image.open(p).size
     s = Image.new("RGBA", (w, h), NAVY); side = int(min(w, h) * .45)
-    a = big.resize((side, side), Image.LANCZOS); s.paste(a, ((w - side) // 2, (h - side) // 2), a); s.save(p)
+    a = hero(side, 1.0); s.paste(a, ((w - side) // 2, (h - side) // 2), a); s.save(p)
 print("icons done")

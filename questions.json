@@ -1,5 +1,5 @@
 {
- "version": 6,
+ "version": 7,
  "questions": [
   {
    "id": "v1",
@@ -2661,6 +2661,715 @@
     "Availability sets",
     "Virtual networks"
    ]
+  },
+  {
+   "id": "ar1",
+   "t": 2,
+   "lv": 3,
+   "k": "m",
+   "q": "Case: Checkout must keep accepting orders while the payment provider is down for 20 minutes. Which pattern fits best?",
+   "a": "Queue the payment and process it later with retries",
+   "w": [
+    "Call the provider directly and show the customer a payment error",
+    "Retry in a tight loop on the web server until the provider answers",
+    "Skip payment capture and ship every order for free until it is back"
+   ],
+   "y": "A queue lets the order be accepted now and the payment completed when the provider returns."
+  },
+  {
+   "id": "ar2",
+   "t": 2,
+   "lv": 3,
+   "k": "m",
+   "q": "Case: A slow downstream service is exhausting the threads of your API. Which pattern stops the failure spreading?",
+   "a": "Circuit breaker with timeouts and a fallback",
+   "w": [
+    "Raise the thread pool limit with no upper bound",
+    "Add more retries with no delay between them",
+    "Merge the slow service into the same process"
+   ],
+   "y": "A circuit breaker fails fast, protects shared resources and lets the slow service recover."
+  },
+  {
+   "id": "ar3",
+   "t": 2,
+   "lv": 4,
+   "k": "m",
+   "q": "Case: A bank wants to replace a 20 year old monolith without a risky big bang cutover. Which approach?",
+   "a": "Strangler fig: route one feature at a time to new services",
+   "w": [
+    "Rewrite everything and switch over in a single weekend",
+    "Freeze the monolith and keep two systems with double entry",
+    "Move the monolith to bigger servers and stop there"
+   ],
+   "y": "The strangler fig pattern replaces functionality gradually behind a routing layer."
+  },
+  {
+   "id": "ar4",
+   "t": 2,
+   "lv": 4,
+   "k": "m",
+   "q": "Case: Reads are 100 times the writes and need a different data shape than the write model. Which pattern separates them?",
+   "a": "CQRS with a read model built from the write model",
+   "w": [
+    "One shared table with more and more indexes",
+    "A distributed two phase commit on every read",
+    "A larger primary database and no change to the design"
+   ],
+   "y": "CQRS lets you shape and scale the read side independently of the write side."
+  },
+  {
+   "id": "ar5",
+   "t": 2,
+   "lv": 4,
+   "k": "m",
+   "q": "Case: An order spans inventory, payment and shipping services, each with its own database. How do you keep the data consistent?",
+   "a": "A saga with a compensating action for each step",
+   "w": [
+    "One distributed transaction locking all three databases",
+    "Merge the three databases into one shared schema",
+    "Ignore failures and reconcile by hand every quarter"
+   ],
+   "y": "Sagas run local transactions and undo earlier steps with compensating actions on failure."
+  },
+  {
+   "id": "ar6",
+   "t": 2,
+   "lv": 3,
+   "k": "m",
+   "q": "Case: The business can lose at most 5 minutes of data and must be running again within 1 hour. What are the RPO and RTO?",
+   "a": "RPO 5 minutes and RTO 1 hour",
+   "w": [
+    "RPO 1 hour and RTO 5 minutes",
+    "RPO 5 minutes and RTO 5 minutes",
+    "RPO 1 hour and RTO 1 hour"
+   ],
+   "y": "RPO is the data loss window and RTO is the time to recover."
+  },
+  {
+   "id": "ar7",
+   "t": 2,
+   "lv": 4,
+   "k": "m",
+   "q": "Case: During a network partition a payments ledger must never show conflicting balances. Which trade off is that?",
+   "a": "Choose consistency and accept reduced availability",
+   "w": [
+    "Choose availability and accept stale balances",
+    "Keep accepting writes in every partition and merge later",
+    "Cache balances at the edge so reads stay fast"
+   ],
+   "y": "CAP says that during a partition you pick consistency or availability, and a ledger picks consistency."
+  },
+  {
+   "id": "ar8",
+   "t": 2,
+   "lv": 5,
+   "k": "m",
+   "q": "Case: A SaaS vendor has 5,000 small tenants and 5 large regulated tenants. Which tenancy model fits best?",
+   "a": "Pooled for small tenants, dedicated stacks for regulated ones",
+   "w": [
+    "One dedicated stack for each of the 5,000 small and large tenants",
+    "Pooled for everyone, including the five regulated tenants as well",
+    "One shared database for all tenants with no tenant identifier column"
+   ],
+   "y": "A hybrid model keeps cost low for small tenants while giving regulated tenants isolation."
+  },
+  {
+   "id": "ar9",
+   "t": 2,
+   "lv": 4,
+   "k": "m",
+   "q": "Case: A mobile client retries a payment call after a timeout and some customers are charged twice. What is the right fix?",
+   "a": "Make the call idempotent with an idempotency key",
+   "w": [
+    "Lower the client timeout so retries happen sooner",
+    "Tell clients never to retry any request",
+    "Move the payment service to a larger instance"
+   ],
+   "y": "An idempotency key lets the server detect and ignore a repeated request."
+  },
+  {
+   "id": "ar10",
+   "t": 2,
+   "lv": 5,
+   "k": "m",
+   "q": "Case: An RFP gives no peak load numbers. What should the solution architect do first?",
+   "a": "State assumptions in the proposal and ask the customer to confirm",
+   "w": [
+    "Size for the smallest possible load so the price looks lowest",
+    "Leave the sizing section blank and fill it in after the award",
+    "Reuse the numbers from an unrelated earlier deal in the same sector"
+   ],
+   "y": "Written assumptions protect both sides and invite the customer to correct them."
+  },
+  {
+   "id": "ar11",
+   "t": 2,
+   "lv": 2,
+   "k": "m",
+   "q": "Which Azure Well Architected pillar covers designing a workload to recover from failures?",
+   "a": "Reliability",
+   "w": [
+    "Operational Excellence",
+    "Performance Efficiency",
+    "Cost Optimization"
+   ],
+   "y": "Reliability is about resilience and recovery."
+  },
+  {
+   "id": "ar12",
+   "t": 2,
+   "lv": 5,
+   "k": "m",
+   "q": "Case: A retailer expects a 10 times traffic spike for two hours on sale day. Which design fits best?",
+   "a": "Autoscaling stateless web tier with a cache and an order queue",
+   "w": [
+    "A fixed fleet sized for the peak and kept running all year long",
+    "One very large server with a bigger disk and no redundancy at all",
+    "Manual scale up the night before after an email to the platform team"
+   ],
+   "y": "Elastic scaling, caching and buffering absorb a short spike without paying for peak all year."
+  },
+  {
+   "id": "ar13",
+   "t": 2,
+   "lv": 4,
+   "k": "m",
+   "q": "Case: A five person startup has one product and a debate about microservices. What is the sound default?",
+   "a": "Start with a modular monolith and split later if needed",
+   "w": [
+    "Build thirty microservices from day one so the team can scale later",
+    "Give every developer a separate database server for their own tests",
+    "Avoid any module boundaries inside the code to move faster at first"
+   ],
+   "y": "Small teams gain speed from a modular monolith, and boundaries can be extracted later."
+  },
+  {
+   "id": "ar14",
+   "t": 2,
+   "lv": 5,
+   "k": "m",
+   "q": "Case: An EU healthcare customer needs patient data to stay in the EU and be encrypted with keys they control. What do you propose?",
+   "a": "EU regions only, customer managed keys and a policy blocking others",
+   "w": [
+    "Any region with the default platform keys and a signed assurance letter",
+    "A US region with EU based support staff and encrypted backups at rest",
+    "Store the data on staff laptops in the EU to keep it local to the team"
+   ],
+   "y": "Residency needs region restriction and policy, and key control needs customer managed keys."
+  },
+  {
+   "id": "ar15",
+   "t": 2,
+   "lv": 3,
+   "k": "m",
+   "q": "Case: A report query is slow because it scans the whole table. What is the first sensible step?",
+   "a": "Read the execution plan and add a suitable index",
+   "w": [
+    "Double the number of web servers in front of the application",
+    "Move the database to another region closer to the report users",
+    "Turn off the nightly backup so the database has more spare capacity"
+   ],
+   "y": "Measure first, then fix the access path with an index."
+  },
+  {
+   "id": "ar16",
+   "t": 2,
+   "lv": 5,
+   "k": "m",
+   "q": "Case: Your design meets a 99.9 percent SLA but the customer wants 99.99 for the same price. What is the best response?",
+   "a": "Explain the trade off and offer priced options",
+   "w": [
+    "Promise 99.99 and quietly absorb the extra cost into the margin",
+    "Refuse to discuss availability targets until contract signature",
+    "Change the number in the document and leave the design unchanged"
+   ],
+   "y": "Higher availability needs more redundancy, so show the options and their prices."
+  },
+  {
+   "id": "ar17",
+   "t": 2,
+   "lv": 4,
+   "k": "m",
+   "q": "Case: Two services in series each have 99.9 percent availability. What is the best estimate of the combined availability?",
+   "a": "About 99.8 percent",
+   "w": [
+    "About 99.99 percent",
+    "About 99.9 percent",
+    "About 100 percent"
+   ],
+   "y": "Series availability multiplies: 0.999 times 0.999 is about 0.998."
+  },
+  {
+   "id": "ar18",
+   "t": 2,
+   "lv": 4,
+   "k": "m",
+   "q": "Case: Two independent instances each have 99 percent availability and either can serve all traffic. What is the combined availability?",
+   "a": "About 99.99 percent",
+   "w": [
+    "About 99 percent, no better than one instance",
+    "About 99.5 percent, a small gain at best",
+    "About 98 percent, since two parts can fail"
+   ],
+   "y": "Both fail together only 1 percent of 1 percent of the time, so 0.01 times 0.01 is 0.0001."
+  },
+  {
+   "id": "ar19",
+   "t": 2,
+   "lv": 1,
+   "k": "t",
+   "q": "True or false: Horizontal scaling adds more instances while vertical scaling makes one instance bigger.",
+   "a": true,
+   "y": "That is the standard distinction."
+  },
+  {
+   "id": "ar20",
+   "t": 2,
+   "lv": 3,
+   "k": "t",
+   "q": "True or false: Replicating data to a second region removes the need for backups.",
+   "a": false,
+   "y": "Replication also copies corruption and accidental deletes, so backups are still needed."
+  },
+  {
+   "id": "ar21",
+   "t": 2,
+   "lv": 2,
+   "k": "t",
+   "q": "True or false: An architecture decision record captures the context, the decision and its consequences.",
+   "a": true,
+   "y": "ADRs keep the reasoning visible for later."
+  },
+  {
+   "id": "ar22",
+   "t": 2,
+   "lv": 3,
+   "k": "t",
+   "q": "True or false: With eventual consistency, replicas converge to the same value if no new writes arrive.",
+   "a": true,
+   "y": "That is the definition of eventual consistency."
+  },
+  {
+   "id": "ar23",
+   "t": 2,
+   "lv": 3,
+   "k": "t",
+   "q": "True or false: The strangler fig pattern requires moving every user to the new system on one day.",
+   "a": false,
+   "y": "It moves functionality over gradually."
+  },
+  {
+   "id": "ar24",
+   "t": 2,
+   "lv": 2,
+   "k": "t",
+   "q": "True or false: Zero trust treats a request as safe because it comes from inside the corporate network.",
+   "a": false,
+   "y": "Zero trust verifies every request explicitly, wherever it comes from."
+  },
+  {
+   "id": "ar25",
+   "t": 2,
+   "lv": 2,
+   "k": "f",
+   "q": "A system that keeps working when one component fails is called fault ____.",
+   "a": [
+    "tolerant"
+   ],
+   "y": "Fault tolerant systems continue through component failures."
+  },
+  {
+   "id": "ar26",
+   "t": 2,
+   "lv": 2,
+   "k": "f",
+   "q": "Moving an application to the cloud with no code changes is called lift and ____.",
+   "a": [
+    "shift"
+   ],
+   "y": "Lift and shift is also called rehosting."
+  },
+  {
+   "id": "ar27",
+   "t": 2,
+   "lv": 3,
+   "k": "f",
+   "q": "STRIDE is a method for ____ modeling.",
+   "a": [
+    "threat",
+    "threat modelling",
+    "threat modeling"
+   ],
+   "y": "STRIDE lists six threat categories to look for in a design."
+  },
+  {
+   "id": "ar28",
+   "t": 2,
+   "lv": 3,
+   "k": "f",
+   "q": "Releasing a new version to a small share of users first is called a ____ release.",
+   "a": [
+    "canary"
+   ],
+   "y": "A canary release limits the impact of a bad version."
+  },
+  {
+   "id": "ar29",
+   "t": 2,
+   "lv": 4,
+   "k": "f",
+   "q": "A pattern that isolates resource pools so one failing part cannot drain the rest is called a ____.",
+   "a": [
+    "bulkhead"
+   ],
+   "y": "Named after the sealed compartments of a ship hull."
+  },
+  {
+   "id": "ar30",
+   "t": 2,
+   "lv": 1,
+   "k": "f",
+   "q": "The share of time a service is up, such as 99.9 percent, is called ____.",
+   "a": [
+    "availability"
+   ],
+   "y": "Availability is uptime divided by total time."
+  },
+  {
+   "id": "ar31",
+   "t": 2,
+   "lv": 3,
+   "k": "o",
+   "q": "Put the steps of responding to an RFP in order.",
+   "a": [
+    "Qualify the opportunity",
+    "Clarify requirements and assumptions",
+    "Design and size the solution",
+    "Price the solution and review risks",
+    "Submit and present"
+   ]
+  },
+  {
+   "id": "ar32",
+   "t": 2,
+   "lv": 3,
+   "k": "o",
+   "q": "Put the phases of a cloud migration in order.",
+   "a": [
+    "Assess the current estate",
+    "Plan the landing zone",
+    "Migrate workloads in waves",
+    "Optimize and govern"
+   ]
+  },
+  {
+   "id": "ar33",
+   "t": 2,
+   "lv": 4,
+   "k": "o",
+   "q": "Put a disaster recovery drill in order.",
+   "a": [
+    "Declare the incident",
+    "Fail over to the secondary region",
+    "Validate the application and its data",
+    "Fail back after the primary recovers",
+    "Review the drill and update the runbook"
+   ]
+  },
+  {
+   "id": "ar34",
+   "t": 2,
+   "lv": 2,
+   "k": "x",
+   "q": "Match the Azure Well Architected pillar to its focus.",
+   "a": [
+    [
+     "Reliability",
+     "Recover from failure"
+    ],
+    [
+     "Security",
+     "Protect data and access"
+    ],
+    [
+     "Cost Optimization",
+     "Avoid wasted spend"
+    ],
+    [
+     "Performance Efficiency",
+     "Scale to meet demand"
+    ]
+   ]
+  },
+  {
+   "id": "ar35",
+   "t": 2,
+   "lv": 3,
+   "k": "x",
+   "q": "Match the resilience pattern to what it does.",
+   "a": [
+    [
+     "Retry",
+     "Repeats a failed call after a delay"
+    ],
+    [
+     "Circuit breaker",
+     "Stops calls to a failing service"
+    ],
+    [
+     "Bulkhead",
+     "Isolates resource pools"
+    ],
+    [
+     "Timeout",
+     "Limits how long you wait"
+    ]
+   ]
+  },
+  {
+   "id": "ar36",
+   "t": 2,
+   "lv": 3,
+   "k": "x",
+   "q": "Match the migration strategy to its meaning.",
+   "a": [
+    [
+     "Rehost",
+     "Move as is with no changes"
+    ],
+    [
+     "Refactor",
+     "Change code to use cloud native services"
+    ],
+    [
+     "Retire",
+     "Switch off applications nobody needs"
+    ],
+    [
+     "Replace",
+     "Move to a SaaS product"
+    ]
+   ]
+  },
+  {
+   "id": "ar37",
+   "t": 2,
+   "lv": 4,
+   "k": "x",
+   "q": "Match the data store type to the workload.",
+   "a": [
+    [
+     "Relational",
+     "Transactions with joins"
+    ],
+    [
+     "Key value",
+     "Fast lookups by key"
+    ],
+    [
+     "Graph",
+     "Traversing relationships"
+    ],
+    [
+     "Time series",
+     "Sensor readings over time"
+    ]
+   ]
+  },
+  {
+   "id": "ar38",
+   "t": 2,
+   "lv": 4,
+   "k": "x",
+   "q": "Match the deployment strategy to its description.",
+   "a": [
+    [
+     "Blue green",
+     "Switch traffic between two full environments"
+    ],
+    [
+     "Canary",
+     "Release to a small share first"
+    ],
+    [
+     "Rolling",
+     "Replace instances in batches"
+    ],
+    [
+     "Feature flag",
+     "Turn code on without a deployment"
+    ]
+   ]
+  },
+  {
+   "id": "ar39",
+   "t": 2,
+   "lv": 2,
+   "k": "b",
+   "q": "Capital or operating expense?",
+   "a": {
+    "Capital": [
+     "Buying servers for a data center",
+     "Purchasing network hardware"
+    ],
+    "Operating": [
+     "Pay as you go cloud compute",
+     "Monthly SaaS subscription"
+    ]
+   }
+  },
+  {
+   "id": "ar40",
+   "t": 2,
+   "lv": 3,
+   "k": "b",
+   "q": "Availability tactic or performance tactic?",
+   "a": {
+    "Availability": [
+     "Deploy across availability zones",
+     "Automatic failover"
+    ],
+    "Performance": [
+     "Cache frequent queries",
+     "Use a faster storage tier"
+    ]
+   }
+  },
+  {
+   "id": "ar41",
+   "t": 2,
+   "lv": 4,
+   "k": "b",
+   "q": "Preventive or detective control?",
+   "a": {
+    "Preventive": [
+     "Network security group deny rule",
+     "Role based access control"
+    ],
+    "Detective": [
+     "Alert on spikes of failed sign ins",
+     "Audit log review"
+    ]
+   }
+  },
+  {
+   "id": "ar42",
+   "t": 2,
+   "lv": 4,
+   "k": "b",
+   "q": "Stateless or stateful component?",
+   "a": {
+    "Stateless": [
+     "API that keeps no session in memory",
+     "Function that only transforms its input"
+    ],
+    "Stateful": [
+     "Database server",
+     "Message queue holding messages"
+    ]
+   }
+  },
+  {
+   "id": "ar43",
+   "t": 2,
+   "lv": 3,
+   "k": "d",
+   "q": "Tap the component that absorbs traffic spikes between the web tier and the order processor.",
+   "x": [
+    [
+     "👤 Users"
+    ],
+    [
+     "⚖️ Load balancer"
+    ],
+    [
+     "📨 Message queue"
+    ],
+    [
+     "🗄️ Database"
+    ]
+   ],
+   "a": "📨 Message queue",
+   "y": "A queue buffers bursts so the processor works at its own pace."
+  },
+  {
+   "id": "ar44",
+   "t": 2,
+   "lv": 4,
+   "k": "d",
+   "q": "Tap the place where a web application firewall belongs.",
+   "x": [
+    [
+     "👤 Internet users"
+    ],
+    [
+     "🚪 Edge entry point"
+    ],
+    [
+     "🕸️ App tier"
+    ],
+    [
+     "🗄️ Data tier"
+    ]
+   ],
+   "a": "🚪 Edge entry point",
+   "y": "A WAF inspects web traffic at the edge before it reaches the app."
+  },
+  {
+   "id": "ar45",
+   "t": 2,
+   "lv": 3,
+   "k": "d",
+   "q": "Tap the single point of failure.",
+   "x": [
+    [
+     "👤 Users"
+    ],
+    [
+     "⚖️ Two load balancers"
+    ],
+    [
+     "🕸️ Three web servers"
+    ],
+    [
+     "🗄️ One database server"
+    ]
+   ],
+   "a": "🗄️ One database server",
+   "y": "Everything else has a spare, so the lone database is the weak spot."
+  },
+  {
+   "id": "ar46",
+   "t": 2,
+   "lv": 4,
+   "k": "s",
+   "q": "Explain in one sentence why you would place a queue between two services.",
+   "a": "It decouples the services, absorbs bursts and lets each side scale and fail independently."
+  },
+  {
+   "id": "ar47",
+   "t": 2,
+   "lv": 5,
+   "k": "s",
+   "q": "A customer asks about multi region. Give one benefit and one cost.",
+   "a": "Benefit: it survives a regional outage. Cost: higher spend and more complexity for data replication."
+  },
+  {
+   "id": "ar48",
+   "t": 2,
+   "lv": 4,
+   "k": "s",
+   "q": "Explain the difference between RPO and RTO in one sentence.",
+   "a": "RPO is how much data you can afford to lose and RTO is how long you can afford to be down."
+  },
+  {
+   "id": "ar49",
+   "t": 2,
+   "lv": 5,
+   "k": "s",
+   "q": "Why record an architecture decision instead of relying on chat history?",
+   "a": "It keeps the context and trade offs so newcomers can understand and revisit the choice."
   }
  ],
  "retire": [

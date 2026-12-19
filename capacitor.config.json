@@ -4,6 +4,16 @@
   "webDir": "www",
   "backgroundColor": "#0b1d3a",
   "plugins": {
-    "LocalNotifications": { "smallIcon": "ic_stat_icon", "iconColor": "#FFC233" }
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_icon",
+      "iconColor": "#FFC233"
+    },
+    "SplashScreen": {
+      "launchShowDuration": 700,
+      "launchAutoHide": true,
+      "launchFadeOutDuration": 300,
+      "backgroundColor": "#081431",
+      "showSpinner": false
+    }
   }
 }
