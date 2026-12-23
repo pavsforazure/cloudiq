@@ -1,5 +1,5 @@
 {
- "version": 9,
+ "version": 10,
  "questions": [
   {
    "id": "v1",
@@ -2654,28 +2654,28 @@
    "t": 2,
    "lv": 4,
    "k": "m",
-   "q": "Case: Two services in series each have 99.9 percent availability. What is the best estimate of the combined availability?",
+   "q": "Case: Two services in series each have 99.9 percent availability. Using the simple multiplication method, what is the approximate upper limit for the combined availability?",
    "a": "About 99.8 percent",
    "w": [
     "About 99.99 percent",
     "About 99.9 percent",
     "About 100 percent"
    ],
-   "y": "Series availability multiplies: 0.999 times 0.999 is about 0.998."
+   "y": "Series availability multiplies: 0.999 times 0.999 is about 0.998. Microsoft cautions that this is only an approximate upper limit, because real systems have other failure modes, so treat it as a rough ceiling and not a promise."
   },
   {
    "id": "ar18",
    "t": 2,
    "lv": 4,
    "k": "m",
-   "q": "Case: Two independent instances each have 99 percent availability and either can serve all traffic. What is the combined availability?",
+   "q": "Case: Two independent instances each have 99 percent availability and either can serve all traffic. Using the simple probability method, what is the approximate combined availability?",
    "a": "About 99.99 percent",
    "w": [
     "About 99 percent, no better than one instance",
     "About 99.5 percent, a small gain at best",
     "About 98 percent, since two parts can fail"
    ],
-   "y": "Both fail together only 1 percent of 1 percent of the time, so 0.01 times 0.01 is 0.0001."
+   "y": "Both fail together only 1 percent of 1 percent of the time, so 0.01 times 0.01 is 0.0001. This is an idealised figure that assumes independent failures. Shared dependencies such as a database, a load balancer or a region lower it in practice."
   },
   {
    "id": "ar19",
